@@ -47,8 +47,12 @@ public class WarehouseService {
    * @param qty количество, шт
    * @param maxStack предельное число изделий марки в штабеле
    * @return размещение
+   * @throws IllegalArgumentException если qty < 0 или maxStack <= 0
    */
   public Placement place(String mark, String batchId, LocalDate made, int qty, int maxStack) {
+    if (qty < 0 || maxStack <= 0) {
+      throw new IllegalArgumentException("qty >= 0 и maxStack > 0");
+    }
     Map<String, Integer> placed = new LinkedHashMap<>();
     int rest = qty;
     for (StorageStack stack : stacks.values()) {
@@ -58,7 +62,7 @@ public class WarehouseService {
       if (!stack.accepts(mark)) {
         continue;
       }
-      int put = Math.min(maxStack - stack.size(), rest);
+      int put = Math.min(Math.max(0, maxStack - stack.size()), rest);
       for (int i = 0; i < put; i++) {
         stack.push(new StoredUnit(mark, batchId, made));
       }
