@@ -25,7 +25,12 @@ def place_batch(stacks: dict[str, list], stack_rules: dict, mark: str,
 
     Returns:
         (размещение [(штабель, штук)], не размещено штук).
+
+    Raises:
+        ValueError: если qty < 0 или max_stack <= 0.
     """
+    if qty < 0 or max_stack <= 0:
+        raise ValueError("qty >= 0 и max_stack > 0")
     placed = []
     for stack_id in sorted(stacks):
         if qty == 0:
