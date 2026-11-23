@@ -1,0 +1,28 @@
+* 8d34e70 2026-11-23 22:31:38 +0300 Иван Соломатин <i.solomatin2005@gmail.com>
+| docs(etap1): real author in git config examples
+*   e4d4662 2026-11-23 22:31:27 +0300 Иван Соломатин <i.solomatin2005@gmail.com>
+|\  Merge branch 'feature/etap2-analysis' (PR #2: analysis stage — BPMN, logical model, algorithms, Python)
+| * e20f843 2026-11-23 22:31:27 +0300 Иван Соломатин <i.solomatin2005@gmail.com>
+| | test(etap2): real demo run output and pytest results (8 passed)
+| * 4194d63 2026-11-23 22:31:20 +0300 Иван Соломатин <i.solomatin2005@gmail.com>
+| | docs(etap2): algorithms A1-A5 — pseudocode, GOST 19.701-90 flowcharts, complexity
+| * d54f599 2026-11-23 22:31:20 +0300 Иван Соломатин <i.solomatin2005@gmail.com>
+| | docs(etap2): DBMS-independent logical data model (crow's foot), 3NF rationale
+| * 009cc0d 2026-11-23 22:31:20 +0300 Иван Соломатин <i.solomatin2005@gmail.com>
+| | docs(etap2): IDEF0 context diagram and table of operations to automate
+| * 4a1c09c 2026-11-23 22:31:20 +0300 Иван Соломатин <i.solomatin2005@gmail.com>
+| | docs(etap2): BPMN 2.0 model of order fulfilment process with DI and PNG/SVG render
+| * 1861cf8 2026-11-23 22:24:48 +0300 Иван Соломатин <i.solomatin2005@gmail.com>
+|/  feat(python): procedural algorithms A1-A5 (EDD scheduling, materials, strength, warehouse, FFD) with demo data
+* be55b46 2026-11-23 22:08:02 +0300 Иван Соломатин <i.solomatin2005@gmail.com>
+| docs(etap1): add consolidated stage report
+*   a52dfc3 2026-11-23 22:07:40 +0300 Иван Соломатин <i.solomatin2005@gmail.com>
+|\  Merge branch 'feature/etap1-research' (PR #1: research stage materials)
+| * 2569a20 2026-11-23 22:07:40 +0300 Иван Соломатин <i.solomatin2005@gmail.com>
+|/  docs(etap1): research stage — business process, environment, translation, sources
+* 751ff63 2026-11-23 22:03:20 +0300 Иван Соломатин <i.solomatin2005@gmail.com>
+  chore: initial project skeleton (python/, java/, db/, docs/), README, .gitignore
+
+  feature/etap1-research
+  feature/etap2-analysis
+* main
