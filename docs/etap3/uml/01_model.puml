@@ -1,0 +1,148 @@
+@startuml
+!include common.iuml
+title Диаграмма классов 1. Пакет model (предметная область)
+left to right direction
+package "ru.mirea.zhbi.model" {
+  abstract class PrecastProduct {
+    - mark : String
+    - name : String
+    - volumeM3 : double
+    - massT : double
+    - concreteClass : ConcreteClass
+    - formType : String
+    - rebarKg : double
+    - releasePct : int
+    - releaseDays : int
+    - maxStack : int
+    # PrecastProduct(spec : ProductSpec)
+    + {abstract} category() : ProductCategory
+    + {abstract} storageRule() : String
+    + releaseStrengthMpa() : double
+  }
+  class HollowCoreSlab
+  class FoundationBlock
+  class Pile
+  class WellRing
+  class Lintel
+  PrecastProduct <|-- HollowCoreSlab
+  PrecastProduct <|-- FoundationBlock
+  PrecastProduct <|-- Pile
+  PrecastProduct <|-- WellRing
+  PrecastProduct <|-- Lintel
+
+  class ProductSpec <<record>> {
+    mark, name, volumeM3, massT,
+    concreteClass, formType, rebarKg,
+    releasePct, releaseDays, maxStack
+  }
+  enum ConcreteClass {
+    B15
+    B25
+    + strengthMpa() : double
+  }
+  enum ProductCategory {
+    SLAB
+    FOUNDATION_BLOCK
+    PILE
+    WELL_RING
+    LINTEL
+    + title() : String
+    + standard() : String
+  }
+  PrecastProduct ..> ProductSpec : создаётся из
+  PrecastProduct --> ConcreteClass
+  PrecastProduct ..> ProductCategory
+
+  abstract class Equipment {
+    - id : String
+    - line : String
+    + {abstract} formsPerDay() : int
+  }
+  class Form {
+    - type : FormType
+    + formsPerDay() : int
+  }
+  class CuringChamber {
+    - capacityForms : int
+    + formsPerDay() : int
+  }
+  class FormType <<record>> {
+    code : String
+    places : int
+  }
+  Equipment <|-- Form
+  Equipment <|-- CuringChamber
+  Form --> FormType
+
+  class Order <<record>> {
+    id, customer, due : LocalDate
+    status : OrderStatus
+  }
+  enum OrderStatus {
+    ACCEPTED
+    IN_PRODUCTION
+    SHIPPED
+  }
+  class OrderItem <<record>> {
+    orderId, lineNo, mark,
+    quantity, due : LocalDate
+    + key() : String
+  }
+  Order --> OrderStatus
+  Order "1" o-- "1..*" OrderItem : orderId
+
+  class Schedule <<record>> {
+    rows : List<PlanRow>
+    summaries : List<ItemSummary>
+  }
+  class PlanRow <<record>> {
+    day, item, forms, quantity
+  }
+  class ItemSummary <<record>> {
+    item, ready, lateDays, unplaced
+  }
+  Schedule *-- "*" PlanRow
+  Schedule *-- "*" ItemSummary
+  PlanRow --> OrderItem
+  ItemSummary --> OrderItem
+
+  class StrengthResult <<record>> {
+    n, mean, stdDev, variation, min,
+    normStrength, scheme, kt,
+    required, accepted, reason
+  }
+  enum StrengthScheme {
+    V
+    G
+  }
+  StrengthResult --> StrengthScheme
+
+  class StorageStack {
+    - id : String
+    - zone : String
+    - allowedMark : String
+    - units : Deque<StoredUnit>
+    + accepts(mark) : boolean
+    + push(u : StoredUnit)
+    + pop() : StoredUnit
+    + top() : Optional<StoredUnit>
+  }
+  class StoredUnit <<record>> {
+    mark, batchId, made : LocalDate
+  }
+  StorageStack *-- "0..*" StoredUnit
+
+  class Trip {
+    - vehicle : Vehicle
+    - items : List<String>
+    - used : double
+    + fits(massT) : boolean
+    + add(mark, massT)
+  }
+  class Vehicle <<record>> {
+    plate : String
+    capacityT : double
+  }
+  Trip --> Vehicle
+}
+@enduml

@@ -1,0 +1,88 @@
+@startuml
+!include common.iuml
+title Диаграмма классов 3. Пакет service (алгоритмы А1–А5)
+left to right direction
+package "ru.mirea.zhbi.service" {
+  interface Scheduler {
+    + schedule(items, start, horizonDays) : Schedule
+  }
+  class EddScheduler {
+    - products : ProductRepository
+    - formsByType : Map<String, Integer>
+    - placesByType : Map<String, Integer>
+    - chamberCapacity : int
+    + schedule(...) : Schedule
+  }
+  Scheduler <|.. EddScheduler
+  note right of EddScheduler : А1: очередь PriorityQueue\nпо сроку (EDD)
+
+  class MaterialPlanner {
+    + requirements(items) : SortedMap<String, Double>
+    + deficits(need, stock) : List<Deficit>
+  }
+  note right of MaterialPlanner : А2
+
+  interface StrengthEvaluator <<strategy>> {
+    + supports(n : int) : boolean
+    + evaluate(s : SeriesStats, rNorm) : StrengthResult
+  }
+  abstract class AbstractStrengthEvaluator {
+    + evaluate(...) : StrengthResult <<final>>
+    # {abstract} scheme() : StrengthScheme
+    # {abstract} kt(s) : double
+    # {abstract} rejectReason(s) : String
+  }
+  class BatchVariationEvaluator {
+    схема В, n >= 20
+  }
+  class FixedCoefficientEvaluator {
+    схема Г, n < 20
+  }
+  class SeriesStats <<record>> {
+    n, mean, stdDev, variation, min
+    + {static} of(values) : SeriesStats
+  }
+  class StrengthAssessmentService {
+    - strategies : List<StrengthEvaluator>
+    + assess(values, rNorm) : StrengthResult
+  }
+  StrengthEvaluator <|.. AbstractStrengthEvaluator
+  AbstractStrengthEvaluator <|-- BatchVariationEvaluator
+  AbstractStrengthEvaluator <|-- FixedCoefficientEvaluator
+  StrengthAssessmentService o-- "1..*" StrengthEvaluator
+  StrengthAssessmentService ..> SeriesStats
+  note bottom of StrengthAssessmentService : А3: паттерн «Стратегия»\n+ «Шаблонный метод»
+
+  class WarehouseService {
+    - stacks : NavigableMap<String, StorageStack>
+    + place(mark, batch, made, qty, maxH) : Placement
+    + pick(mark, qty) : List<StoredUnit>
+  }
+  note right of WarehouseService : А4: FIFO-отбор\nчерез PriorityQueue
+
+  interface LoadPlanner {
+    + plan(units, vehicles) : Result
+  }
+  class FirstFitDecreasingPlanner
+  LoadPlanner <|.. FirstFitDecreasingPlanner
+  note right of FirstFitDecreasingPlanner : А5: First Fit Decreasing
+
+  class OrderService {
+    - orders : Repository<String, Order>
+    + sortedByDue() : List<String>
+    + {static} find(ids, id) : int
+    + byStatus(set : Set<OrderStatus>) : List<String>
+  }
+}
+class ProductRepository <<repository>>
+class "Repository<String,Order>" as RepoOrder <<repository>>
+class Schedule <<model>>
+class StorageStack <<model>>
+class Trip <<model>>
+EddScheduler --> ProductRepository
+MaterialPlanner --> ProductRepository
+EddScheduler ..> Schedule
+WarehouseService o-- "*" StorageStack
+FirstFitDecreasingPlanner ..> Trip
+OrderService --> RepoOrder
+@enduml

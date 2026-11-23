@@ -1,0 +1,13 @@
+skinparam classAttributeIconSize 0
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor #FDFDFD
+  BorderColor #444444
+  ArrowColor #333333
+}
+skinparam stereotypeCBackgroundColor #ADD8E6
+hide empty members
+skinparam dpi 130
