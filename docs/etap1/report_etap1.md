@@ -189,8 +189,8 @@ psql -U postgres -d zhbi -f db/migrations/V001__init.sql
 
 Настройка (один раз):
 ```bash
-git config --global user.name  "Ivan Solomatin"
-git config --global user.email "<почта, привязанная к GitHub/GitVerse>"
+git config --global user.name  "Иван Соломатин"
+git config --global user.email "i.solomatin2005@gmail.com"
 git config --global init.defaultBranch main
 git config --global core.autocrlf input   # на Windows: true
 ```
