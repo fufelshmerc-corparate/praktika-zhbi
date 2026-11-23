@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,6 +15,7 @@ import org.junit.jupiter.api.Test;
 import ru.mirea.zhbi.data.DemoData;
 import ru.mirea.zhbi.exception.InsufficientDataException;
 import ru.mirea.zhbi.exception.UnknownProductException;
+import ru.mirea.zhbi.exception.ZhbiException;
 import ru.mirea.zhbi.factory.ProductFactory;
 import ru.mirea.zhbi.model.ConcreteClass;
 import ru.mirea.zhbi.model.Form;
@@ -67,6 +69,27 @@ class AlgorithmsTest {
     StrengthResult bad = service.assess(List.of(21.4, 20.8, 22.1, 21.0, 20.5, 21.7), 17.5);
     assertFalse(bad.accepted());
     assertThrows(InsufficientDataException.class, () -> service.assess(List.of(10.0), 7.5));
+  }
+
+  @Test
+  void schemeVUsedForTwentyValuesWithInterpolatedKt() {
+    StrengthAssessmentService service = new StrengthAssessmentService(
+        List.of(new BatchVariationEvaluator(), new FixedCoefficientEvaluator()));
+    List<Double> values = new ArrayList<>();
+    for (int i = 0; i < 20; i++) {
+      values.add(i % 2 == 0 ? 30.0 : 32.0);
+    }
+    StrengthResult r = service.assess(values, 25.0);
+    assertEquals(StrengthScheme.V, r.scheme());
+    assertEquals(1.07, r.kt(), 1e-9);
+    assertTrue(r.accepted());
+  }
+
+  @Test
+  void schedulerRejectsUnknownFormType() {
+    EddScheduler s = new EddScheduler(products, Map.of(), Map.of(), 18);
+    assertThrows(ZhbiException.class,
+        () -> s.schedule(DemoData.orderItems(), DemoData.PLAN_START, 30));
   }
 
   @Test
