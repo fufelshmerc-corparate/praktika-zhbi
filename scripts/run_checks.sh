@@ -52,7 +52,7 @@ cd "$ROOT/java"
 python - "$ROOT/java/target/site/jacoco/jacoco.csv" > "$OUT/21_jacoco_summary.txt" <<'PY'
 import csv, sys
 rows = list(csv.DictReader(open(sys.argv[1])))
-for kind in ["INSTRUCTION", "BRANCH", "LINE", "METHOD", "CLASS"]:
+for kind in ["INSTRUCTION", "BRANCH", "LINE", "METHOD"]:
     m = sum(int(r[kind + "_MISSED"]) for r in rows); c = sum(int(r[kind + "_COVERED"]) for r in rows)
     print(f"{kind:12s} покрыто {c:5d} из {m + c:5d} = {100 * c / (m + c):5.1f} %")
 print("\nПо пакетам (строки):")

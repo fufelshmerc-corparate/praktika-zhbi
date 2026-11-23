@@ -25,7 +25,7 @@ disable = ["wrong-import-position"]
 testpaths = ["tests"]
 
 [tool.coverage.run]
-source = ["src/zhbi", "main.py"]
+source_pkgs = ["zhbi", "main"]
 branch = true
 
 [tool.coverage.report]
