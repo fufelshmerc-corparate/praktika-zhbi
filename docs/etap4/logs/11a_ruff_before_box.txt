@@ -1,0 +1,9 @@
+25	RUF100	[*] unused-noqa
+ 4	E501  	[ ] line-too-long
+ 3	I001  	[*] unsorted-imports
+ 1	RUF005	[ ] collection-literal-concatenation
+ 1	SIM117	[*] multiple-with-statements
+ 1	RUF007	[ ] zip-instead-of-pairwise
+ 1	B905  	[ ] zip-without-explicit-strict
+Found 36 errors.
+[*] 29 fixable with `--fix` (3 unsafe fixes available with `--fix --unsafe-fixes`).

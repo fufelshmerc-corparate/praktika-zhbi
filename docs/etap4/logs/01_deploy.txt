@@ -1,0 +1,31 @@
+# 2026-11-23 23:36:56 MSK ivan-server-H370HD3 ivan-server
+  = V001 уже применена
+  = V002 уже применена
+  = V003 уже применена
+  = V004 уже применена
+  = V005 уже применена
+  = V006 уже применена
+  = V007 уже применена
+  = V008 уже применена
+NOTICE:  role "zhbi_app" has already been granted membership in role "zhbi_technologist" by role "ivan-server"
+NOTICE:  role "zhbi_app" has already been granted membership in role "zhbi_qc" by role "ivan-server"
+NOTICE:  role "zhbi_app" has already been granted membership in role "zhbi_storekeeper" by role "ivan-server"
+NOTICE:  role "zhbi_app" has already been granted membership in role "zhbi_manager" by role "ivan-server"
+Пользователь zhbi_app готов
+NOTICE:  role "ivan-server" has already been granted membership in role "zhbi_reader" by role "ivan-server"
+NOTICE:  role "ivan-server" has already been granted membership in role "zhbi_technologist" by role "ivan-server"
+NOTICE:  role "ivan-server" has already been granted membership in role "zhbi_qc" by role "ivan-server"
+NOTICE:  role "ivan-server" has already been granted membership in role "zhbi_storekeeper" by role "ivan-server"
+NOTICE:  role "ivan-server" has already been granted membership in role "zhbi_manager" by role "ivan-server"
+ version |       description       |          applied_at           
+---------+-------------------------+-------------------------------
+ V001    | init                    | 2026-11-23 23:24:00.349486+03
+ V002    | types                   | 2026-11-23 23:24:00.445648+03
+ V003    | tables                  | 2026-11-23 23:24:00.53609+03
+ V004    | views_functions         | 2026-11-23 23:24:01.071124+03
+ V005    | roles                   | 2026-11-23 23:24:01.171342+03
+ V006    | demo_data               | 2026-11-23 23:24:01.268447+03
+ V007    | fix_ready_on_curing_day | 2026-11-23 23:31:59.28954+03
+ V008    | fix_order_item_due_date | 2026-11-23 23:31:59.438029+03
+(8 rows)
+

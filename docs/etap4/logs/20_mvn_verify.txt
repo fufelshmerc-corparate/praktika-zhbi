@@ -1,0 +1,80 @@
+# 2026-11-23 23:37:00 MSK ivan-server-H370HD3 ivan-server
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< ru.mirea.zhbi:zhbi-order >----------------------
+[INFO] Building zhbi-order 0.4.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ zhbi-order ---
+[INFO] Deleting /home/ivan-server/praktika_zhbi/repo/java/target
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (checkstyle-validate) @ zhbi-order ---
+[INFO] Starting audit...
+Audit done.
+[INFO] You have 0 Checkstyle violations.
+[INFO] 
+[INFO] --- jacoco:0.8.13:prepare-agent (prepare-agent) @ zhbi-order ---
+[INFO] argLine set to -javaagent:/home/ivan-server/.m2/repository/org/jacoco/org.jacoco.agent/0.8.13/org.jacoco.agent-0.8.13-runtime.jar=destfile=/home/ivan-server/praktika_zhbi/repo/java/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ zhbi-order ---
+[INFO] skip non existing resourceDirectory /home/ivan-server/praktika_zhbi/repo/java/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ zhbi-order ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 54 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ zhbi-order ---
+[INFO] skip non existing resourceDirectory /home/ivan-server/praktika_zhbi/repo/java/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ zhbi-order ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ zhbi-order ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ru.mirea.zhbi.AlgorithmsTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in ru.mirea.zhbi.AlgorithmsTest
+[INFO] Running ru.mirea.zhbi.BoundaryTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in ru.mirea.zhbi.BoundaryTest
+[INFO] Running ru.mirea.zhbi.JdbcIntegrationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.701 s -- in ru.mirea.zhbi.JdbcIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ zhbi-order ---
+[INFO] Building jar: /home/ivan-server/praktika_zhbi/repo/java/target/zhbi-order-0.4.0.jar
+[INFO] 
+[INFO] --- dependency:3.8.1:copy-dependencies (copy-runtime-libs) @ zhbi-order ---
+[INFO] 
+[INFO] >>> pmd:3.28.0:check (pmd-verify) > :pmd @ zhbi-order >>>
+[INFO] 
+[INFO] --- pmd:3.28.0:pmd (pmd) @ zhbi-order ---
+[WARNING] Unable to locate Source XRef to link to -- DISABLED
+[WARNING] Unable to locate Source XRef to link to -- DISABLED
+[INFO] PMD version: 7.17.0
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] <<< pmd:3.28.0:check (pmd-verify) < :pmd @ zhbi-order <<<
+[INFO] 
+[INFO] 
+[INFO] --- pmd:3.28.0:check (pmd-verify) @ zhbi-order ---
+[WARNING] PMD Failure: ru.mirea.zhbi.model.FormType:10 Rule:DanglingJavadoc Priority:3 Javadoc comment does not belong to any class, method or field.
+[WARNING] PMD 7.17.0 has found 1 violation. For more details see: /home/ivan-server/praktika_zhbi/repo/java/target/pmd.xml
+[INFO] 
+[INFO] --- jacoco:0.8.13:report (report) @ zhbi-order ---
+[INFO] Loading execution data file /home/ivan-server/praktika_zhbi/repo/java/target/jacoco.exec
+[INFO] Analyzed bundle 'zhbi-order' with 55 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.708 s
+[INFO] Finished at: 2026-11-23T23:37:09+03:00
+[INFO] ------------------------------------------------------------------------
