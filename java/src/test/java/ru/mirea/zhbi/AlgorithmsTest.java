@@ -28,8 +28,8 @@ import ru.mirea.zhbi.repository.ProductRepository;
 import ru.mirea.zhbi.service.EddScheduler;
 import ru.mirea.zhbi.service.FirstFitDecreasingPlanner;
 import ru.mirea.zhbi.service.LoadPlanner;
-import ru.mirea.zhbi.service.SchemeGEvaluator;
-import ru.mirea.zhbi.service.SchemeVEvaluator;
+import ru.mirea.zhbi.service.FixedCoefficientEvaluator;
+import ru.mirea.zhbi.service.BatchVariationEvaluator;
 import ru.mirea.zhbi.service.StrengthAssessmentService;
 import ru.mirea.zhbi.service.WarehouseService;
 
@@ -59,7 +59,7 @@ class AlgorithmsTest {
   @Test
   void strengthStrategiesMatchPythonResults() {
     StrengthAssessmentService service = new StrengthAssessmentService(
-        List.of(new SchemeVEvaluator(), new SchemeGEvaluator()));
+        List.of(new BatchVariationEvaluator(), new FixedCoefficientEvaluator()));
     StrengthResult ok = service.assess(List.of(9.8, 10.1, 9.6, 10.4, 9.9), 7.5);
     assertEquals(StrengthScheme.G, ok.scheme());
     assertEquals(9.6, ok.required(), 1e-9);

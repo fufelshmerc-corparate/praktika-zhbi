@@ -4,8 +4,11 @@ import java.util.Locale;
 import ru.mirea.zhbi.model.StrengthScheme;
 import ru.mirea.zhbi.util.GostTables;
 
-/** Схема Г: K_T = 1,28 (таблица А.3) при V_m ≤ V_r (таблица 3). */
-public class SchemeGEvaluator extends AbstractStrengthEvaluator {
+/**
+ * Стратегия для схемы Г ГОСТ 18105-2018: фиксированный K_T = 1,28 (таблица А.3)
+ * при V_m ≤ V_r (таблица 3).
+ */
+public class FixedCoefficientEvaluator extends AbstractStrengthEvaluator {
 
   @Override
   public boolean supports(int n) {

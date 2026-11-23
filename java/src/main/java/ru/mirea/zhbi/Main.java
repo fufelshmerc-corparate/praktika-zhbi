@@ -29,8 +29,8 @@ import ru.mirea.zhbi.service.FirstFitDecreasingPlanner;
 import ru.mirea.zhbi.service.LoadPlanner;
 import ru.mirea.zhbi.service.MaterialPlanner;
 import ru.mirea.zhbi.service.OrderService;
-import ru.mirea.zhbi.service.SchemeGEvaluator;
-import ru.mirea.zhbi.service.SchemeVEvaluator;
+import ru.mirea.zhbi.service.FixedCoefficientEvaluator;
+import ru.mirea.zhbi.service.BatchVariationEvaluator;
 import ru.mirea.zhbi.service.StrengthAssessmentService;
 import ru.mirea.zhbi.service.WarehouseService;
 
@@ -91,7 +91,7 @@ public final class Main {
   static void demoStrength() {
     out("%n=== А3. Оценка отпускной прочности партий (ГОСТ 18105-2018, упрощённо) ===");
     StrengthAssessmentService service = new StrengthAssessmentService(
-        List.of(new SchemeVEvaluator(), new SchemeGEvaluator()));
+        List.of(new BatchVariationEvaluator(), new FixedCoefficientEvaluator()));
     DemoData.strengthSeries().forEach((batch, series) -> {
       PrecastProduct p = PRODUCTS.require(series.getKey());
       StrengthResult r = service.assess(series.getValue(), p.releaseStrengthMpa());

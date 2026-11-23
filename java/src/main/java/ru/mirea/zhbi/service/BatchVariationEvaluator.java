@@ -3,8 +3,11 @@ package ru.mirea.zhbi.service;
 import ru.mirea.zhbi.model.StrengthScheme;
 import ru.mirea.zhbi.util.GostTables;
 
-/** Схема В: K_T по таблице А.1 по коэффициенту вариации партии (n ≥ 20). */
-public class SchemeVEvaluator extends AbstractStrengthEvaluator {
+/**
+ * Стратегия для схемы В ГОСТ 18105-2018: K_T по таблице А.1 по коэффициенту
+ * вариации текущей партии (n ≥ 20).
+ */
+public class BatchVariationEvaluator extends AbstractStrengthEvaluator {
 
   @Override
   public boolean supports(int n) {
