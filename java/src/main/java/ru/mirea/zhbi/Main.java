@@ -24,13 +24,13 @@ import ru.mirea.zhbi.model.StoredUnit;
 import ru.mirea.zhbi.model.StrengthResult;
 import ru.mirea.zhbi.model.Trip;
 import ru.mirea.zhbi.repository.ProductRepository;
+import ru.mirea.zhbi.service.BatchVariationEvaluator;
 import ru.mirea.zhbi.service.EddScheduler;
 import ru.mirea.zhbi.service.FirstFitDecreasingPlanner;
+import ru.mirea.zhbi.service.FixedCoefficientEvaluator;
 import ru.mirea.zhbi.service.LoadPlanner;
 import ru.mirea.zhbi.service.MaterialPlanner;
 import ru.mirea.zhbi.service.OrderService;
-import ru.mirea.zhbi.service.FixedCoefficientEvaluator;
-import ru.mirea.zhbi.service.BatchVariationEvaluator;
 import ru.mirea.zhbi.service.StrengthAssessmentService;
 import ru.mirea.zhbi.service.WarehouseService;
 
