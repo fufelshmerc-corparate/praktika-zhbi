@@ -10,14 +10,13 @@ from collections import Counter
 
 sys.path.insert(0, "src")
 
-from zhbi import demo_data as d  # noqa: E402
-from zhbi.materials import calc_requirements, check_stock  # noqa: E402
-from zhbi.orders import (filter_by_status, find_order,  # noqa: E402
-                         sort_orders_by_due)
-from zhbi.scheduling import schedule_edd  # noqa: E402
-from zhbi.shipping import pack_ffd  # noqa: E402
-from zhbi.strength import assess_batch  # noqa: E402
-from zhbi.warehouse import pick_units, place_batch  # noqa: E402
+from zhbi import demo_data as d
+from zhbi.materials import calc_requirements, check_stock
+from zhbi.orders import filter_by_status, find_order, sort_orders_by_due
+from zhbi.scheduling import schedule_edd
+from zhbi.shipping import pack_ffd
+from zhbi.strength import assess_batch
+from zhbi.warehouse import pick_units, place_batch
 
 
 def demo_schedule() -> None:

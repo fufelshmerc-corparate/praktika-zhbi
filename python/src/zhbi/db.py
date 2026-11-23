@@ -89,12 +89,12 @@ def load_data(conn) -> SimpleNamespace:
             FROM form_type ft JOIN form f ON f.form_type_id = ft.form_type_id
                                          AND f.state = 'исправна'
             GROUP BY ft.form_type_id ORDER BY ft.form_type_id""")}
-    items = [tuple(r) for r in _rows(conn, """
+    items_sql = """
             SELECT o.order_no, i.line_no, p.mark, i.quantity, coalesce(i.due_date, o.due_date)
             FROM order_item i JOIN customer_order o USING (order_id)
             JOIN product p USING (product_id)
-            WHERE o.status = ANY(%s) ORDER BY o.order_id, i.line_no""",
-                                         (list(ACTIVE),))]
+            WHERE o.status = ANY(%s) ORDER BY o.order_id, i.line_no"""
+    items = [tuple(r) for r in _rows(conn, items_sql, (list(ACTIVE),))]
     orders = {no: {"customer": cust, "due": due, "status": st}
               for no, cust, due, st in _rows(conn, """
             SELECT o.order_no, c.name, o.due_date, o.status::text

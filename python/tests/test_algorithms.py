@@ -6,13 +6,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from zhbi import demo_data as d  # noqa: E402
-from zhbi.materials import calc_requirements, check_stock  # noqa: E402
-from zhbi.orders import find_order, sort_orders_by_due  # noqa: E402
-from zhbi.scheduling import schedule_edd  # noqa: E402
-from zhbi.shipping import pack_ffd  # noqa: E402
-from zhbi.strength import assess_batch, interpolate, VR_TABLE_3  # noqa: E402
-from zhbi.warehouse import pick_units, place_batch  # noqa: E402
+from zhbi import demo_data as d
+from zhbi.materials import calc_requirements, check_stock
+from zhbi.orders import find_order, sort_orders_by_due
+from zhbi.scheduling import schedule_edd
+from zhbi.shipping import pack_ffd
+from zhbi.strength import VR_TABLE_3, assess_batch, interpolate
+from zhbi.warehouse import pick_units, place_batch
 
 
 def test_edd_respects_form_and_chamber_limits():

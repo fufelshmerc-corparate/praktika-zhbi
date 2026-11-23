@@ -14,6 +14,7 @@
 образцов в серии и правила отбора проб не проверяются.
 """
 
+from itertools import pairwise
 from math import sqrt
 
 ALPHA = {2: 1.13, 3: 1.69, 4: 2.06, 5: 2.33, 6: 2.53, 7: 2.70, 8: 2.84}
@@ -31,7 +32,7 @@ def interpolate(table: list[tuple[float, float]], x: float) -> float:
     """Линейная интерполяция по упорядоченной таблице (x, y)."""
     if x <= table[0][0]:
         return table[0][1]
-    for (x0, y0), (x1, y1) in zip(table, table[1:]):
+    for (x0, y0), (x1, y1) in pairwise(table):
         if x <= x1:
             return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
     return table[-1][1]

@@ -19,10 +19,10 @@ pytestmark = pytest.mark.skipif(os.environ.get("ZHBI_TEST_DB") != "1",
 psycopg = pytest.importorskip("psycopg")
 errors = psycopg.errors
 
-from zhbi import db  # noqa: E402
-from zhbi import demo_data as d  # noqa: E402
-from zhbi.materials import calc_requirements  # noqa: E402
-from zhbi.scheduling import schedule_edd  # noqa: E402
+from zhbi import db
+from zhbi import demo_data as d
+from zhbi.materials import calc_requirements
+from zhbi.scheduling import schedule_edd
 
 FIELDS = ["PLAN_START", "PRODUCTS", "CONCRETE_CLASSES", "RECIPES",
           "MATERIAL_STOCK", "REBAR_MATERIAL", "FORMS", "CHAMBER_CAPACITY",
@@ -46,9 +46,8 @@ def one(conn, sql, params=()):
 
 def fails(conn, exc, sql, params=()):
     """Проверяет, что оператор отклоняется СУБД с ошибкой exc."""
-    with pytest.raises(exc):
-        with conn.transaction():
-            conn.execute(sql, params)
+    with pytest.raises(exc), conn.transaction():
+        conn.execute(sql, params)
 
 
 # ---------- Интеграция: данные БД = демо-данные приложения ----------
@@ -188,8 +187,10 @@ def test_trigger_forbids_shipping_rejected_batch(conn):
 
 def test_trigger_allows_accepted_batch_and_updates_stock_view(conn):
     sid = _shipment(conn, "З-101", "А123ВС77")
-    conn.execute("INSERT INTO zhbi.shipment_item VALUES (%s, %s, 7)", (sid, _batch(conn, "П-2612-04")))
-    assert one(conn, "SELECT on_hand FROM zhbi.v_warehouse_stock WHERE batch_no = 'П-2612-04'") == 2
+    batch = _batch(conn, "П-2612-04")
+    conn.execute("INSERT INTO zhbi.shipment_item VALUES (%s, %s, 7)", (sid, batch))
+    stock = "SELECT on_hand FROM zhbi.v_warehouse_stock WHERE batch_no = 'П-2612-04'"
+    assert one(conn, stock) == 2
 
 
 def test_trigger_forbids_overload(conn):
@@ -251,7 +252,8 @@ def test_trigger_write_off_materials(conn):
                         WHERE p.mark = 'ПК 60.12-8' ORDER BY t.task_id LIMIT 1""")
     cement = "SELECT stock FROM zhbi.material WHERE name = 'Цемент ЦЕМ I 42,5Н'"
     before = one(conn, cement)
-    conn.execute("UPDATE zhbi.production_task SET status = 'отформовано' WHERE task_id = %s", (task,))
+    conn.execute("UPDATE zhbi.production_task SET status = 'отформовано' "
+                 "WHERE task_id = %s", (task,))
     assert float(before - one(conn, cement)) == pytest.approx(0.86 * 1.02 * 380)
     assert one(conn, "SELECT count(*) FROM zhbi.material_movement WHERE task_id = %s", (task,)) == 6
     assert one(conn, "SELECT formed_at IS NOT NULL FROM zhbi.production_task WHERE task_id = %s",
@@ -269,7 +271,8 @@ def test_trigger_write_off_fails_without_stock(conn):
 
 def test_trigger_audit_order_status(conn):
     oid = one(conn, "SELECT order_id FROM zhbi.customer_order WHERE order_no = 'З-103'")
-    conn.execute("UPDATE zhbi.customer_order SET status = 'в производстве' WHERE order_id = %s", (oid,))
+    conn.execute("UPDATE zhbi.customer_order SET status = 'в производстве' "
+                 "WHERE order_id = %s", (oid,))
     row = conn.execute("SELECT old_status::text, new_status::text FROM zhbi.order_status_log "
                        "WHERE order_id = %s ORDER BY log_id DESC LIMIT 1", (oid,)).fetchone()
     assert row == ("принят", "в производстве")
@@ -304,5 +307,6 @@ def test_role_storekeeper_cannot_read_customers(conn):
 def test_role_technologist_forming_writes_off_via_definer(conn):
     _as(conn, "zhbi_technologist")
     task = one(conn, "SELECT min(task_id) FROM zhbi.production_task")
-    conn.execute("UPDATE zhbi.production_task SET status = 'отформовано' WHERE task_id = %s", (task,))
+    conn.execute("UPDATE zhbi.production_task SET status = 'отформовано' "
+                 "WHERE task_id = %s", (task,))
     fails(conn, errors.InsufficientPrivilege, "UPDATE zhbi.material SET stock = 0")

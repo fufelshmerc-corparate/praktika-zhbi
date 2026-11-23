@@ -8,14 +8,13 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from zhbi import demo_data as d  # noqa: E402
-from zhbi.materials import calc_requirements, check_stock  # noqa: E402
-from zhbi.orders import filter_by_status, find_order  # noqa: E402
-from zhbi.scheduling import schedule_edd  # noqa: E402
-from zhbi.shipping import pack_ffd  # noqa: E402
-from zhbi.strength import (KT_TABLE_A1, VR_TABLE_3, assess_batch,  # noqa: E402
-                           interpolate, std_dev)
-from zhbi.warehouse import pick_units, place_batch  # noqa: E402
+from zhbi import demo_data as d
+from zhbi.materials import calc_requirements, check_stock
+from zhbi.orders import filter_by_status, find_order
+from zhbi.scheduling import schedule_edd
+from zhbi.shipping import pack_ffd
+from zhbi.strength import KT_TABLE_A1, VR_TABLE_3, assess_batch, interpolate, std_dev
+from zhbi.warehouse import pick_units, place_batch
 
 START = date(2026, 12, 1)
 
@@ -89,7 +88,7 @@ def test_a3_two_values_scheme_g_needs_three():
 
 def test_a3_boundary_19_and_20_values():
     v19 = [30.0 + (i % 5) * 0.5 for i in range(19)]
-    v20 = v19 + [30.0]
+    v20 = [*v19, 30.0]
     assert assess_batch(v19, 25.0)["scheme"] == "Г"
     assert assess_batch(v20, 25.0)["scheme"] == "В"
 
