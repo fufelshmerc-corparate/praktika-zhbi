@@ -1,0 +1,37 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# --- Java / Maven / Gradle ---
+target/
+build/
+*.class
+*.jar
+.gradle/
+
+# --- IDE ---
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+
+# --- DBeaver ---
+.dbeaver/
+.metadata/
+
+# --- ОС ---
+.DS_Store
+Thumbs.db
+
+# --- Секреты и локальные настройки ---
+.env
+*.local
+db/local/
+*.log
