@@ -170,18 +170,19 @@ public final class Main {
       menu.values().forEach(Runnable::run);
       return;
     }
-    Scanner in = new Scanner(System.in, "UTF-8");
-    while (true) {
-      out("%n1 План  2 Материалы  3 Прочность  4 Склад/отгрузка  5 Заказы  0 Выход");
-      System.out.print("> ");
-      if (!in.hasNextLine()) {
-        return;
+    try (Scanner in = new Scanner(System.in, "UTF-8")) {
+      while (true) {
+        out("%n1 План  2 Материалы  3 Прочность  4 Склад/отгрузка  5 Заказы  0 Выход");
+        System.out.print("> ");
+        if (!in.hasNextLine()) {
+          return;
+        }
+        String choice = in.nextLine().trim();
+        if ("0".equals(choice)) {
+          return;
+        }
+        menu.getOrDefault(choice, () -> out("Нет такого пункта")).run();
       }
-      String choice = in.nextLine().trim();
-      if ("0".equals(choice)) {
-        return;
-      }
-      menu.getOrDefault(choice, () -> out("Нет такого пункта")).run();
     }
   }
 }
