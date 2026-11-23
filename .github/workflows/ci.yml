@@ -1,0 +1,90 @@
+# CI проекта «ЖБИ-Заказ» (этап 4). Файл подготовлен, в удалённый репозиторий не отправлялся.
+# Синтаксис GitHub Actions. GitVerse CI/CD совместим с ним: основной каталог там
+# .gitverse/workflows/, но раннер GitVerse обрабатывает и .github/workflows/ (документация GitVerse).
+name: ci
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ci" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: ci
+      PGPASSWORD: ci
+      ZHBI_DB: zhbi_factory
+      ZHBI_DB_DSN: "host=localhost port=5432 dbname=zhbi_factory user=ci password=ci"
+      ZHBI_TEST_DB: "1"
+      ZHBI_GRANT_SELF: "1"
+      ZHBI_APP_PASSWORD: ${{ secrets.ZHBI_APP_PASSWORD || 'ci-only-password' }}
+      ZHBI_DB_USER: zhbi_app
+      ZHBI_DB_PASSWORD: ${{ secrets.ZHBI_APP_PASSWORD || 'ci-only-password' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+
+      - name: Deploy database (migrations V001..)
+        run: bash db/deploy.sh
+
+      - name: Typical queries
+        run: psql -X -v ON_ERROR_STOP=1 -d zhbi_factory -f db/queries.sql > queries.txt
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python lint, tests, coverage
+        working-directory: python
+        run: |
+          pip install -r requirements.txt ruff pycodestyle pyflakes pylint radon pytest coverage
+          ruff check .
+          pycodestyle main.py src tests
+          pylint main.py src/zhbi --fail-under=9.5
+          radon cc -s -a main.py src/zhbi
+          coverage run -m pytest -v
+          coverage report --fail-under=90
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Java build, Checkstyle, tests, JaCoCo, PMD
+        working-directory: java
+        run: mvn -B -ntp verify
+
+      - name: Backup and restore check
+        run: |
+          pg_dump -Fc -d zhbi_factory -f zhbi.dump
+          createdb -T template0 zhbi_factory_restore_test
+          pg_restore -d zhbi_factory_restore_test zhbi.dump
+          test "$(psql -XAt -d zhbi_factory -c 'select count(*) from zhbi.production_task')" = \
+               "$(psql -XAt -d zhbi_factory_restore_test -c 'select count(*) from zhbi.production_task')"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            queries.txt
+            java/target/site/jacoco/
+            java/target/pmd.xml
+            java/target/checkstyle-result.xml
