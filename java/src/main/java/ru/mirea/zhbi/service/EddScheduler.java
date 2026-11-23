@@ -9,6 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
+import ru.mirea.zhbi.exception.ZhbiException;
 import ru.mirea.zhbi.model.ItemSummary;
 import ru.mirea.zhbi.model.OrderItem;
 import ru.mirea.zhbi.model.PlanRow;
@@ -61,8 +62,23 @@ public class EddScheduler implements Scheduler {
     }
   }
 
+  /**
+   * {@inheritDoc}
+   *
+   * @throws IllegalArgumentException если горизонт не положительный
+   * @throws ZhbiException если для изделия не задан парк форм его типа
+   */
   @Override
   public Schedule schedule(List<OrderItem> items, LocalDate start, int horizonDays) {
+    if (horizonDays <= 0) {
+      throw new IllegalArgumentException("Горизонт планирования должен быть > 0");
+    }
+    for (OrderItem item : items) {
+      String type = products.require(item.mark()).formType();
+      if (!formsByType.containsKey(type) || !placesByType.containsKey(type)) {
+        throw new ZhbiException("Нет форм типа " + type + " для изделия " + item.mark());
+      }
+    }
     PriorityQueue<Task> heap = new PriorityQueue<>(EDD_ORDER);
     items.forEach(i -> heap.add(new Task(i)));
     List<PlanRow> plan = new ArrayList<>();
