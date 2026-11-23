@@ -1,7 +1,8 @@
 """Точка входа: демонстрация процедурной реализации алгоритмов (этап 2).
 
-Запуск:  python3 main.py --demo   (полный прогон)
-         python3 main.py          (меню)
+Запуск:  python3 main.py --demo        (полный прогон на встроенных данных)
+         python3 main.py --demo --db   (те же алгоритмы на данных из БД zhbi_factory)
+         python3 main.py               (меню)
 """
 
 import sys
@@ -69,10 +70,7 @@ def demo_warehouse_and_shipping() -> None:
     """А4 и А5: склад и отгрузка."""
     print("\n=== А4. Размещение на складе ГП (штабели-стеки) ===")
     stacks = {sid: [] for sid in d.STACKS}
-    batches = [("ПК 60.12-8", "П-2611-01", d.PLAN_START.replace(day=2), 10),
-               ("ПК 60.12-8", "П-2612-04", d.PLAN_START.replace(day=4), 9),
-               ("ФБС 24.4.6-Т", "П-2611-03", d.PLAN_START.replace(day=2), 6)]
-    for mark, batch, made, qty in batches:
+    for mark, batch, made, qty in d.WAREHOUSE_BATCHES:
         placed, rest = place_batch(stacks, d.STACKS, mark, batch, made, qty,
                                    d.PRODUCTS[mark]["max_stack"])
         print(f"  {batch} {mark}: {placed}, не размещено {rest}")
@@ -109,6 +107,11 @@ MENU = {"1": demo_schedule, "2": demo_materials, "3": demo_strength,
 
 def main() -> None:
     """Меню или полный демо-прогон."""
+    global d  # pylint: disable=global-statement
+    if "--db" in sys.argv:
+        from zhbi import db  # pylint: disable=import-outside-toplevel
+        with db.connect() as conn:
+            d = db.load_data(conn)
     print("ЖБИ-Заказ: демонстрация алгоритмов (данные условные)")
     if "--demo" in sys.argv:
         for func in MENU.values():
