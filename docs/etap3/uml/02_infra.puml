@@ -1,0 +1,58 @@
+@startuml
+!include common.iuml
+title Диаграмма классов 2. Пакеты repository, factory, exception, util, data
+package "ru.mirea.zhbi.repository" {
+  interface "Repository<K, T>" as Repository {
+    + save(entity : T) : T
+    + findById(id : K) : Optional<T>
+    + findAll() : List<T>
+  }
+  class "InMemoryRepository<K, T>" as InMemoryRepository {
+    - storage : Map<K, T>
+    - keyExtractor : Function<T, K>
+  }
+  class ProductRepository {
+    + require(mark : String) : PrecastProduct
+  }
+  Repository <|.. InMemoryRepository
+  InMemoryRepository <|-- ProductRepository : <<bind>> K=String,\nT=PrecastProduct
+}
+package "ru.mirea.zhbi.factory" {
+  class ProductFactory <<utility>> {
+    + {static} create(spec : ProductSpec) : PrecastProduct
+  }
+}
+package "ru.mirea.zhbi.exception" {
+  class ZhbiException
+  class UnknownProductException
+  class InsufficientDataException
+  ZhbiException <|-- UnknownProductException
+  ZhbiException <|-- InsufficientDataException
+}
+class RuntimeException <<java.lang>>
+RuntimeException <|-- ZhbiException
+package "ru.mirea.zhbi.util" {
+  class GostTables <<utility>> {
+    + {static} KT_TABLE_A1 : NavigableMap<Double, Double>
+    + {static} VR_TABLE_3 : NavigableMap<Double, Double>
+    + {static} KT_SCHEME_G : double = 1.28
+    + {static} ALPHA : Map<Integer, Double>
+    + {static} interpolate(table, x) : double
+  }
+}
+package "ru.mirea.zhbi.data" {
+  class DemoData <<utility>> {
+    + {static} products() : ProductRepository
+    + {static} forms() : List<Form>
+    + {static} orders() : Repository<String, Order>
+    + {static} ...()
+  }
+}
+class PrecastProduct <<model>>
+ProductFactory ..> PrecastProduct : создаёт подкласс
+ProductFactory ..> UnknownProductException : throws
+ProductRepository ..> UnknownProductException : throws
+ProductRepository o-- "*" PrecastProduct
+DemoData ..> ProductFactory
+DemoData ..> ProductRepository
+@enduml

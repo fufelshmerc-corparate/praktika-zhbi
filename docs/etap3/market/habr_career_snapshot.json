@@ -1,0 +1,333 @@
+{
+ "snapshot": "2026-11-23 22:50 МСК",
+ "data": {
+  "Java-разработчик": {
+   "query": "java",
+   "total_found": 490,
+   "scanned": 100,
+   "title_matched": 41,
+   "with_salary": 9,
+   "salary_mid_median": 185000.0,
+   "top_skills": [
+    [
+     "Java",
+     34
+    ],
+    [
+     "PostgreSQL",
+     16
+    ],
+    [
+     "Apache Kafka",
+     14
+    ],
+    [
+     "Kubernetes",
+     9
+    ],
+    [
+     "Git",
+     8
+    ],
+    [
+     "Spring Boot",
+     8
+    ],
+    [
+     "SQL",
+     7
+    ],
+    [
+     "Docker",
+     6
+    ],
+    [
+     "Kotlin",
+     5
+    ],
+    [
+     "Redis",
+     5
+    ],
+    [
+     "JavaScript",
+     5
+    ],
+    [
+     "TestNG",
+     4
+    ]
+   ]
+  },
+  "Python-разработчик": {
+   "query": "python",
+   "total_found": 468,
+   "scanned": 100,
+   "title_matched": 29,
+   "with_salary": 3,
+   "salary_mid_median": 75000.0,
+   "top_skills": [
+    [
+     "Python",
+     26
+    ],
+    [
+     "FastAPI",
+     11
+    ],
+    [
+     "SQL",
+     10
+    ],
+    [
+     "PostgreSQL",
+     8
+    ],
+    [
+     "Docker",
+     7
+    ],
+    [
+     "Git",
+     5
+    ],
+    [
+     "Apache Kafka",
+     5
+    ],
+    [
+     "Django",
+     4
+    ],
+    [
+     "REST",
+     3
+    ],
+    [
+     "ООП",
+     3
+    ],
+    [
+     "Linux",
+     3
+    ],
+    [
+     "Высоконагруженные системы",
+     3
+    ]
+   ]
+  },
+  "Go-разработчик": {
+   "query": "golang",
+   "total_found": 29,
+   "scanned": 29,
+   "title_matched": 19,
+   "with_salary": 4,
+   "salary_mid_median": 407500.0,
+   "top_skills": [
+    [
+     "Golang",
+     17
+    ],
+    [
+     "PostgreSQL",
+     8
+    ],
+    [
+     "Apache Kafka",
+     7
+    ],
+    [
+     "gRPC",
+     5
+    ],
+    [
+     "Docker",
+     5
+    ],
+    [
+     "Kubernetes",
+     5
+    ],
+    [
+     "SQL",
+     4
+    ],
+    [
+     "Базы данных",
+     3
+    ],
+    [
+     "ClickHouse",
+     3
+    ],
+    [
+     "Linux",
+     3
+    ],
+    [
+     "Elasticsearch",
+     2
+    ],
+    [
+     "REST",
+     2
+    ]
+   ]
+  },
+  "Системный аналитик": {
+   "query": "системный аналитик",
+   "total_found": 610,
+   "scanned": 100,
+   "title_matched": 53,
+   "with_salary": 8,
+   "salary_mid_median": 182500.0,
+   "top_skills": [
+    [
+     "SQL",
+     30
+    ],
+    [
+     "Системный анализ",
+     23
+    ],
+    [
+     "BPMN",
+     20
+    ],
+    [
+     "UML",
+     18
+    ],
+    [
+     "REST",
+     16
+    ],
+    [
+     "SOAP",
+     9
+    ],
+    [
+     "Apache Kafka",
+     8
+    ],
+    [
+     "PostgreSQL",
+     8
+    ],
+    [
+     "Базы данных",
+     6
+    ],
+    [
+     "RabbitMQ",
+     5
+    ],
+    [
+     "JSON",
+     4
+    ],
+    [
+     "Анализ требований",
+     4
+    ]
+   ]
+  },
+  "Бизнес-аналитик": {
+   "query": "бизнес-аналитик",
+   "total_found": 39,
+   "scanned": 39,
+   "title_matched": 11,
+   "with_salary": 1,
+   "salary_mid_median": 217500.0,
+   "top_skills": [
+    [
+     "Бизнес аналитика",
+     4
+    ],
+    [
+     "SQL",
+     3
+    ],
+    [
+     "BPMN",
+     2
+    ],
+    [
+     "Описание бизнес-процессов",
+     2
+    ],
+    [
+     "Оптимизация бизнес-процессов",
+     1
+    ],
+    [
+     "Teradata",
+     1
+    ],
+    [
+     "SAS",
+     1
+    ],
+    [
+     "LLM",
+     1
+    ],
+    [
+     "Организация бизнес-процессов",
+     1
+    ],
+    [
+     "Linux",
+     1
+    ],
+    [
+     "Работа в команде",
+     1
+    ],
+    [
+     "A/B тестирование",
+     1
+    ]
+   ]
+  },
+  "MES / промышленные системы": {
+   "query": "MES",
+   "total_found": 28,
+   "scanned": 28,
+   "title_matched": 3,
+   "with_salary": 0,
+   "salary_mid_median": null,
+   "top_skills": [
+    [
+     "MES",
+     1
+    ],
+    [
+     "SAP",
+     1
+    ],
+    [
+     "Ведение переговоров",
+     1
+    ],
+    [
+     "Презентации",
+     1
+    ],
+    [
+     "Linux",
+     1
+    ],
+    [
+     "Git",
+     1
+    ],
+    [
+     "C",
+     1
+    ]
+   ]
+  }
+ }
+}

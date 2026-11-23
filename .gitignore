@@ -35,3 +35,6 @@ Thumbs.db
 *.local
 db/local/
 *.log
+
+# --- Замеры ---
+bench/data/
