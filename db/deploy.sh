@@ -3,7 +3,8 @@
 #   ./db/deploy.sh                 — создать БД (если нет) и применить новые миграции
 #   ZHBI_DB=zhbi_factory           — имя БД (по умолчанию zhbi_factory)
 #   PGHOST / PGPORT / PGUSER       — стандартные переменные libpq (по умолчанию — локальный сокет)
-#   ZHBI_APP_PASSWORD=...          — если задан, создаётся/обновляется пользователь zhbi_app (LOGIN, роль zhbi_reader)
+#   ZHBI_APP_PASSWORD=...          — если задан, создаётся/обновляется пользователь приложения zhbi_app (LOGIN;
+#                                    члены групп технолога, ОТК, кладовщика и менеджера — сервисная учётная запись)
 #   ZHBI_GRANT_SELF=1              — выдать текущему пользователю групповые роли zhbi_* (для тестов прав через SET ROLE)
 # Скрипт ничего не удаляет; повторный запуск применяет только ещё не применённые миграции.
 set -euo pipefail
@@ -34,7 +35,7 @@ if [[ -n "${ZHBI_APP_PASSWORD:-}" ]]; then
 SELECT format('CREATE ROLE zhbi_app LOGIN PASSWORD %L', :'pw')
  WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'zhbi_app') \gexec
 SELECT format('ALTER ROLE zhbi_app PASSWORD %L', :'pw') \gexec
-GRANT zhbi_reader TO zhbi_app;
+GRANT zhbi_technologist, zhbi_qc, zhbi_storekeeper, zhbi_manager TO zhbi_app;
 SQL
   echo "Пользователь zhbi_app готов"
 fi

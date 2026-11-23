@@ -1,5 +1,7 @@
 package ru.mirea.zhbi;
 
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -11,9 +13,13 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.SortedMap;
-import ru.mirea.zhbi.data.DemoData;
+import ru.mirea.zhbi.data.DataProvider;
+import ru.mirea.zhbi.data.DbConfig;
+import ru.mirea.zhbi.data.InMemoryDataProvider;
+import ru.mirea.zhbi.data.JdbcDataProvider;
 import ru.mirea.zhbi.model.CuringChamber;
 import ru.mirea.zhbi.model.Form;
+import ru.mirea.zhbi.model.IncomingBatch;
 import ru.mirea.zhbi.model.ItemSummary;
 import ru.mirea.zhbi.model.OrderStatus;
 import ru.mirea.zhbi.model.PlanRow;
@@ -37,12 +43,14 @@ import ru.mirea.zhbi.service.WarehouseService;
 /**
  * Точка входа: демонстрация объектно-ориентированной реализации (этап 3).
  *
- * <p>Запуск: {@code java -jar zhbi-order.jar --demo} — полный прогон, без
- * аргументов — меню.
+ * <p>Запуск: {@code java -jar zhbi-order.jar --demo} — полный прогон на
+ * встроенных данных, {@code --demo --db} — на данных из БД (параметры — из
+ * переменных окружения, см. {@link DbConfig}), без аргументов — меню.
  */
 public final class Main {
   private static final DateTimeFormatter DM = DateTimeFormatter.ofPattern("dd.MM");
-  private static final ProductRepository PRODUCTS = DemoData.products();
+  private static DataProvider data = new InMemoryDataProvider();
+  private static ProductRepository products = data.products();
 
   private Main() {
   }
@@ -55,13 +63,13 @@ public final class Main {
     out("%n=== А1. План формования (EDD, формы и камеры ТВО) ===");
     Map<String, Integer> count = new HashMap<>();
     Map<String, Integer> places = new HashMap<>();
-    for (Form f : DemoData.forms()) {
+    for (Form f : data.forms()) {
       count.merge(f.type().code(), f.formsPerDay(), Integer::sum);
       places.put(f.type().code(), f.type().places());
     }
-    int chamber = DemoData.chambers().stream().mapToInt(CuringChamber::formsPerDay).sum();
-    Schedule s = new EddScheduler(PRODUCTS, count, places, chamber)
-        .schedule(DemoData.orderItems(), DemoData.PLAN_START, 30);
+    int chamber = data.chambers().stream().mapToInt(CuringChamber::formsPerDay).sum();
+    Schedule s = new EddScheduler(products, count, places, chamber)
+        .schedule(data.orderItems(), data.planStart(), 30);
     for (PlanRow r : s.rows()) {
       out("%s  %-7s  %-14s форм %2d  шт %3d", DM.format(r.day()), r.item().key(),
           r.item().mark(), r.forms(), r.quantity());
@@ -76,10 +84,10 @@ public final class Main {
 
   static void demoMaterials() {
     out("%n=== А2. Потребность в материалах по рецептурам ===");
-    MaterialPlanner planner = new MaterialPlanner(PRODUCTS, DemoData.recipes(),
-        DemoData.REBAR_MATERIAL, 0.02);
-    SortedMap<String, Double> need = planner.requirements(DemoData.orderItems());
-    Map<String, Double> stock = DemoData.materialStock();
+    MaterialPlanner planner = new MaterialPlanner(products, data.recipes(),
+        data.rebarMaterial(), 0.02);
+    SortedMap<String, Double> need = planner.requirements(data.orderItems());
+    Map<String, Double> stock = data.materialStock();
     need.forEach((m, kg) -> out("  %-20s %10.1f кг (остаток %9.1f)", m, kg,
         stock.getOrDefault(m, 0.0)));
     List<MaterialPlanner.Deficit> deficits = planner.deficits(need, stock);
@@ -92,8 +100,8 @@ public final class Main {
     out("%n=== А3. Оценка отпускной прочности партий (ГОСТ 18105-2018, упрощённо) ===");
     StrengthAssessmentService service = new StrengthAssessmentService(
         List.of(new BatchVariationEvaluator(), new FixedCoefficientEvaluator()));
-    DemoData.strengthSeries().forEach((batch, series) -> {
-      PrecastProduct p = PRODUCTS.require(series.getKey());
+    data.strengthSeries().forEach((batch, series) -> {
+      PrecastProduct p = products.require(series.getKey());
       StrengthResult r = service.assess(series.getValue(), p.releaseStrengthMpa());
       out("  %s %-14s отпускная: n=%d R_m=%.2f V_m=%.1f%% схема %s K_T=%s R_T=%s B_норм=%.2f"
           + " -> %s", batch, p.mark(), r.n(), r.mean(), r.variation(), r.scheme().letter(),
@@ -105,15 +113,11 @@ public final class Main {
 
   static void demoWarehouseAndShipping() {
     out("%n=== А4. Размещение на складе ГП (штабели-стеки) ===");
-    WarehouseService wh = new WarehouseService(DemoData.stacks());
-    Object[][] batches = {{"ПК 60.12-8", "П-2611-01", 2, 10}, {"ПК 60.12-8", "П-2612-04", 4, 9},
-        {"ФБС 24.4.6-Т", "П-2611-03", 2, 6}};
-    for (Object[] b : batches) {
-      String mark = (String) b[0];
-      WarehouseService.Placement pl = wh.place(mark, (String) b[1],
-          DemoData.PLAN_START.withDayOfMonth((Integer) b[2]), (Integer) b[3],
-          PRODUCTS.require(mark).maxStack());
-      out("  %s %s: %s, не размещено %d", b[1], mark, pl.placed(), pl.rest());
+    WarehouseService wh = new WarehouseService(data.stacks());
+    for (IncomingBatch b : data.warehouseBatches()) {
+      WarehouseService.Placement pl = wh.place(b.mark(), b.batchId(), b.made(), b.quantity(),
+          products.require(b.mark()).maxStack());
+      out("  %s %s: %s, не размещено %d", b.batchId(), b.mark(), pl.placed(), pl.rest());
     }
     for (StorageStack st : wh.stacks()) {
       out("  штабель %s: %d шт, верх %s", st.id(), st.size(),
@@ -127,12 +131,12 @@ public final class Main {
     out("%n=== А5. Загрузка машин (First-Fit Decreasing) ===");
     List<LoadPlanner.Unit> units = new ArrayList<>();
     for (int i = 0; i < 12; i++) {
-      units.add(new LoadPlanner.Unit("ПК 60.12-8", PRODUCTS.require("ПК 60.12-8").massT()));
+      units.add(new LoadPlanner.Unit("ПК 60.12-8", products.require("ПК 60.12-8").massT()));
     }
     for (int i = 0; i < 60; i++) {
-      units.add(new LoadPlanner.Unit("2ПБ 19-3", PRODUCTS.require("2ПБ 19-3").massT()));
+      units.add(new LoadPlanner.Unit("2ПБ 19-3", products.require("2ПБ 19-3").massT()));
     }
-    LoadPlanner.Result res = new FirstFitDecreasingPlanner().plan(units, DemoData.vehicles());
+    LoadPlanner.Result res = new FirstFitDecreasingPlanner().plan(units, data.vehicles());
     for (Trip t : res.trips()) {
       Map<String, Integer> cnt = new LinkedHashMap<>();
       t.items().forEach(m -> cnt.merge(m, 1, Integer::sum));
@@ -143,7 +147,7 @@ public final class Main {
 
   static void demoOrders() {
     out("%n=== Заказы: сортировка по сроку, поиск, фильтр ===");
-    OrderService service = new OrderService(DemoData.orders());
+    OrderService service = new OrderService(data.orders());
     out("  По сроку: %s", service.sortedByDue());
     List<String> ids = service.sortedIds();
     out("  Бинарный поиск З-103 -> %d ; З-200 -> %d", OrderService.find(ids, "З-103"),
@@ -156,9 +160,24 @@ public final class Main {
   /**
    * Запускает демо или меню.
    *
-   * @param args {@code --demo} для полного прогона
+   * @param args {@code --demo} — полный прогон, {@code --db} — данные из БД
    */
   public static void main(String[] args) {
+    if (List.of(args).contains("--db")) {
+      try (Connection connection = DbConfig.connect()) {
+        data = new JdbcDataProvider(connection);
+        products = data.products();
+        run(args);
+      } catch (SQLException e) {
+        System.err.println("Нет подключения к БД: " + e.getMessage());
+        System.exit(2);
+      }
+      return;
+    }
+    run(args);
+  }
+
+  private static void run(String[] args) {
     out("ЖБИ-Заказ (Java, ООП): демонстрация алгоритмов (данные условные)");
     Map<String, Runnable> menu = new LinkedHashMap<>();
     menu.put("1", Main::demoSchedule);

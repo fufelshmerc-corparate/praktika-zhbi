@@ -10,6 +10,7 @@ import ru.mirea.zhbi.model.ConcreteClass;
 import ru.mirea.zhbi.model.CuringChamber;
 import ru.mirea.zhbi.model.Form;
 import ru.mirea.zhbi.model.FormType;
+import ru.mirea.zhbi.model.IncomingBatch;
 import ru.mirea.zhbi.model.Order;
 import ru.mirea.zhbi.model.OrderItem;
 import ru.mirea.zhbi.model.OrderStatus;
@@ -177,5 +178,16 @@ public final class DemoData {
   public static List<Vehicle> vehicles() {
     return List.of(new Vehicle("А123ВС77", 20.0), new Vehicle("К456МН77", 20.0),
         new Vehicle("Е789ОР50", 10.0));
+  }
+
+  /**
+   * Партии, поступающие на склад ГП в демо А4.
+   *
+   * @return партии в порядке поступления
+   */
+  public static List<IncomingBatch> warehouseBatches() {
+    return List.of(new IncomingBatch("ПК 60.12-8", "П-2611-01", LocalDate.of(2026, 12, 2), 10),
+        new IncomingBatch("ПК 60.12-8", "П-2612-04", LocalDate.of(2026, 12, 4), 9),
+        new IncomingBatch("ФБС 24.4.6-Т", "П-2611-03", LocalDate.of(2026, 12, 2), 6));
   }
 }
