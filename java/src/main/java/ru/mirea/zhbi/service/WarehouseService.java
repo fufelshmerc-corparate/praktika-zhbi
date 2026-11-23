@@ -85,15 +85,22 @@ public class WarehouseService {
     PriorityQueue<Top> heap = new PriorityQueue<>(
         Comparator.comparing(Top::made).thenComparing(Top::stackId));
     for (StorageStack s : stacks.values()) {
-      s.top().filter(u -> u.mark().equals(mark)).ifPresent(u -> heap.add(new Top(u.made(), s.id())));
+      offerTop(heap, s, mark);
     }
     List<StoredUnit> picked = new ArrayList<>();
     while (!heap.isEmpty() && picked.size() < qty) {
       StorageStack s = stacks.get(heap.poll().stackId());
       picked.add(s.pop());
-      s.top().filter(u -> u.mark().equals(mark)).ifPresent(u -> heap.add(new Top(u.made(), s.id())));
+      offerTop(heap, s, mark);
     }
     return picked;
+  }
+
+  /** Добавляет штабель в кучу, если сверху лежит изделие нужной марки. */
+  private static void offerTop(PriorityQueue<Top> heap, StorageStack stack, String mark) {
+    stack.top()
+        .filter(u -> u.mark().equals(mark))
+        .ifPresent(u -> heap.add(new Top(u.made(), stack.id())));
   }
 
   /**
