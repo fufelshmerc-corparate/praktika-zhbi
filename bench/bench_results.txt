@@ -1,0 +1,17 @@
+# 23.11.2026 22:53 МСК
+# Python 3.13.5
+# openjdk version "21.0.13.1" 2026-11-17
+# Model name:                              Intel(R) Xeon(R) Processor
+# 8
+python;A1;1000;16.9;rows=1062;late=6591
+python;A1;10000;228.2;rows=8847;late=72900
+python;A1;50000;1600.8;rows=43430;late=354395
+python;A5;1000;2.0;trips=76;rest=0
+python;A5;5000;45.7;trips=363;rest=0
+python;A5;10000;182.8;trips=725;rest=0
+java;A1;1000;11.9;rows=1062;late=6591
+java;A1;10000;111.8;rows=8847;late=72900
+java;A1;50000;738.9;rows=43430;late=354395
+java;A5;1000;1.0;trips=76;rest=0
+java;A5;5000;4.8;trips=363;rest=0
+java;A5;10000;16.1;trips=725;rest=0
