@@ -61,7 +61,7 @@ public class JdbcDataProvider implements DataProvider {
       }
       return rows;
     } catch (SQLException e) {
-      throw new ZhbiException("Ошибка запроса к БД: " + e.getMessage());
+      throw new ZhbiException("Ошибка запроса к БД: " + e.getMessage(), e);
     }
   }
 

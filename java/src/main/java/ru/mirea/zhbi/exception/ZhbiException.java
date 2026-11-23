@@ -17,4 +17,14 @@ public class ZhbiException extends RuntimeException {
   public ZhbiException(String message) {
     super(message);
   }
+
+  /**
+   * Создаёт исключение с причиной (сохраняет стек исходной ошибки).
+   *
+   * @param message сообщение
+   * @param cause исходное исключение
+   */
+  public ZhbiException(String message, Throwable cause) {
+    super(message, cause);
+  }
 }

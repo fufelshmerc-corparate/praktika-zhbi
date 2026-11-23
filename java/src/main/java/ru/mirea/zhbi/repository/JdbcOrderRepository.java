@@ -62,7 +62,8 @@ public class JdbcOrderRepository implements Repository<String, Order> {
       }
       return order;
     } catch (SQLException e) {
-      throw new ZhbiException("Ошибка сохранения заказа " + order.id() + ": " + e.getMessage());
+      throw new ZhbiException(
+          "Ошибка сохранения заказа " + order.id() + ": " + e.getMessage(), e);
     }
   }
 
@@ -74,7 +75,7 @@ public class JdbcOrderRepository implements Repository<String, Order> {
         return rs.next() ? Optional.of(map(rs)) : Optional.empty();
       }
     } catch (SQLException e) {
-      throw new ZhbiException("Ошибка чтения заказа " + id + ": " + e.getMessage());
+      throw new ZhbiException("Ошибка чтения заказа " + id + ": " + e.getMessage(), e);
     }
   }
 
@@ -88,7 +89,7 @@ public class JdbcOrderRepository implements Repository<String, Order> {
       }
       return result;
     } catch (SQLException e) {
-      throw new ZhbiException("Ошибка чтения заказов: " + e.getMessage());
+      throw new ZhbiException("Ошибка чтения заказов: " + e.getMessage(), e);
     }
   }
 
