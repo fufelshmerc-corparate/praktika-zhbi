@@ -94,7 +94,7 @@ public final class DemoData {
     for (Object[] row : park) {
       FormType type = new FormType((String) row[0], (Integer) row[2]);
       for (int i = 1; i <= (Integer) row[1]; i++) {
-        forms.add(new Form(type.code() + "-" + i, "Линия 1", type));
+        forms.add(new Form(String.format("%s-%02d", type.code(), i), "Линия 1", type));
       }
     }
     return forms;
@@ -106,8 +106,8 @@ public final class DemoData {
    * @return список камер
    */
   public static List<CuringChamber> chambers() {
-    return List.of(new CuringChamber("К-1", "Линия 1", 6), new CuringChamber("К-2", "Линия 1", 6),
-        new CuringChamber("К-3", "Линия 1", 6));
+    return List.of(new CuringChamber("ТВО-1", "Линия 1", 6),
+        new CuringChamber("ТВО-2", "Линия 1", 6), new CuringChamber("ТВО-3", "Линия 1", 6));
   }
 
   /**
