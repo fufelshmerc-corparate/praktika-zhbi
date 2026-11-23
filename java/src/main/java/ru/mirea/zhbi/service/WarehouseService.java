@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.NavigableMap;
 import java.util.PriorityQueue;
+import java.util.Queue;
 import java.util.TreeMap;
 import ru.mirea.zhbi.model.StorageStack;
 import ru.mirea.zhbi.model.StoredUnit;
@@ -86,7 +87,7 @@ public class WarehouseService {
    * @return отобранные единицы (могут быть меньше qty, если не хватает)
    */
   public List<StoredUnit> pick(String mark, int qty) {
-    PriorityQueue<Top> heap = new PriorityQueue<>(
+    Queue<Top> heap = new PriorityQueue<>(
         Comparator.comparing(Top::made).thenComparing(Top::stackId));
     for (StorageStack s : stacks.values()) {
       offerTop(heap, s, mark);
@@ -101,7 +102,7 @@ public class WarehouseService {
   }
 
   /** Добавляет штабель в кучу, если сверху лежит изделие нужной марки. */
-  private static void offerTop(PriorityQueue<Top> heap, StorageStack stack, String mark) {
+  private static void offerTop(Queue<Top> heap, StorageStack stack, String mark) {
     stack.top()
         .filter(u -> u.mark().equals(mark))
         .ifPresent(u -> heap.add(new Top(u.made(), stack.id())));

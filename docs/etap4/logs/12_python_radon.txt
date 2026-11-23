@@ -1,0 +1,64 @@
+# 2026-11-23 23:36:59 MSK ivan-server-H370HD3 ivan-server
+--- radon cc (цикломатическая сложность)
+main.py
+    F 68:0 demo_warehouse_and_shipping - B (7)
+    F 107:0 main - B (6)
+    F 37:0 demo_materials - A (5)
+    F 22:0 demo_schedule - A (4)
+    F 52:0 demo_strength - A (4)
+    F 92:0 demo_orders - A (1)
+src/zhbi/warehouse.py
+    F 14:0 place_batch - B (10)
+    F 53:0 pick_units - B (8)
+src/zhbi/orders.py
+    F 11:0 find_order - A (3)
+    F 19:0 filter_by_status - A (3)
+    F 6:0 sort_orders_by_due - A (1)
+src/zhbi/strength.py
+    F 50:0 assess_batch - B (10)
+    F 31:0 interpolate - A (4)
+    F 41:0 std_dev - A (4)
+src/zhbi/db.py
+    F 83:0 load_data - B (9)
+    F 19:0 conninfo - A (2)
+    F 37:0 _products - A (2)
+    F 57:0 _recipes - A (2)
+    F 69:0 _series - A (2)
+    F 25:0 connect - A (1)
+    F 32:0 _rows - A (1)
+src/zhbi/scheduling.py
+    F 13:0 schedule_edd - C (13)
+src/zhbi/materials.py
+    F 8:0 calc_requirements - A (3)
+    F 34:0 check_stock - A (3)
+src/zhbi/shipping.py
+    F 8:0 pack_ffd - B (8)
+
+25 blocks (classes, functions, methods) analyzed.
+Average complexity: A (4.64)
+--- radon mi (индекс сопровождаемости)
+main.py - A (53.79)
+src/zhbi/demo_data.py - A (100.00)
+src/zhbi/warehouse.py - A (75.79)
+src/zhbi/orders.py - A (61.58)
+src/zhbi/__init__.py - A (100.00)
+src/zhbi/strength.py - A (68.25)
+src/zhbi/db.py - A (71.67)
+src/zhbi/scheduling.py - A (72.29)
+src/zhbi/materials.py - A (83.04)
+src/zhbi/shipping.py - A (86.47)
+--- radon raw
+        (C % S): 0%
+        (C + M % L): 32%
+** Total **
+    LOC: 734
+    LLOC: 377
+    SLOC: 484
+    Comments: 17
+    Single comments: 35
+    Multi: 113
+    Blank: 102
+    - Comment Stats
+        (C % L): 2%
+        (C % S): 4%
+        (C + M % L): 18%

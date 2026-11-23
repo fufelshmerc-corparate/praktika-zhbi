@@ -1,0 +1,198 @@
+# 2026-11-23 23:36:56 MSK ivan-server-H370HD3 ivan-server
+                                                           List of schemas
+ Name |    Owner    |       Access privileges        |                                  Description                                   
+------+-------------+--------------------------------+--------------------------------------------------------------------------------
+ zhbi | ivan-server | "ivan-server"=UC/"ivan-server"+| ЖБИ-Заказ: выполнение заказа на заводе железобетонных изделий (учебный проект)
+      |             | zhbi_reader=U/"ivan-server"    | 
+(1 row)
+
+                                                                              List of relations
+ Schema |       Name        | Type  |    Owner    | Persistence | Access method |    Size    |                                  Description                                   
+--------+-------------------+-------+-------------+-------------+---------------+------------+--------------------------------------------------------------------------------
+ zhbi   | batch             | table | ivan-server | permanent   | heap          | 8192 bytes | Партия изделий одной марки, изготовленная в одни сутки
+ zhbi   | concrete_class    | table | ivan-server | permanent   | heap          | 8192 bytes | Класс бетона по прочности на сжатие и нормируемая прочность, МПа
+ zhbi   | curing_chamber    | table | ivan-server | permanent   | heap          | 8192 bytes | Камера тепловлажностной обработки (ТВО), вместимость — форм за цикл (сутки)
+ zhbi   | customer          | table | ivan-server | permanent   | heap          | 16 kB      | Заказчик
+ zhbi   | customer_order    | table | ivan-server | permanent   | heap          | 8192 bytes | Заказ на изготовление и поставку ЖБИ
+ zhbi   | employee          | table | ivan-server | permanent   | heap          | 8192 bytes | Сотрудник (технолог, лаборант, контролёр ОТК, кладовщик)
+ zhbi   | form              | table | ivan-server | permanent   | heap          | 8192 bytes | Форма (инвентарная единица)
+ zhbi   | form_type         | table | ivan-server | permanent   | heap          | 8192 bytes | Тип формы и число мест (изделий) в форме
+ zhbi   | material          | table | ivan-server | permanent   | heap          | 48 kB      | Материал склада сырья и текущий остаток
+ zhbi   | material_movement | table | ivan-server | permanent   | heap          | 8192 bytes | Журнал движения материалов (списание при формовании — триггер)
+ zhbi   | order_item        | table | ivan-server | permanent   | heap          | 8192 bytes | Позиция заказа (идентифицирующая связь с заказом)
+ zhbi   | order_status_log  | table | ivan-server | permanent   | heap          | 8192 bytes | Аудит изменений статуса заказа (заполняет триггер)
+ zhbi   | placement         | table | ivan-server | permanent   | heap          | 8192 bytes | Размещение партии по штабелям
+ zhbi   | product           | table | ivan-server | permanent   | heap          | 8192 bytes | Изделие (марка) — справочник номенклатуры
+ zhbi   | product_kind      | table | ivan-server | permanent   | heap          | 8192 bytes | Вид изделия (плиты, блоки ФБС, сваи, кольца, перемычки) и нормативный документ
+ zhbi   | product_spec      | table | ivan-server | permanent   | heap          | 16 kB      | Спецификация изделия: арматура и закладные на 1 шт
+ zhbi   | production_line   | table | ivan-server | permanent   | heap          | 8192 bytes | Технологическая линия
+ zhbi   | production_task   | table | ivan-server | permanent   | heap          | 8192 bytes | Производственное (сменное) задание: одна форма на одну смену
+ zhbi   | recipe            | table | ivan-server | permanent   | heap          | 8192 bytes | Рецептура (подбор состава) бетонной смеси
+ zhbi   | recipe_component  | table | ivan-server | permanent   | heap          | 16 kB      | Состав рецептуры: расход материала на 1 м3 смеси
+ zhbi   | schema_migration  | table | ivan-server | permanent   | heap          | 16 kB      | Применённые миграции (заполняет deploy.sh)
+ zhbi   | shipment          | table | ivan-server | permanent   | heap          | 8192 bytes | Отгрузка (рейс) по товарно-транспортной накладной
+ zhbi   | shipment_item     | table | ivan-server | permanent   | heap          | 8192 bytes | Состав отгрузки: партия и количество
+ zhbi   | storage_place     | table | ivan-server | permanent   | heap          | 8192 bytes | Место хранения (штабель) склада готовой продукции
+ zhbi   | strength_test     | table | ivan-server | permanent   | heap          | 8192 bytes | Испытание прочности бетона партии (ГОСТ 18105-2018)
+ zhbi   | test_result       | table | ivan-server | permanent   | heap          | 8192 bytes | Результат испытания по образцу (серии)
+ zhbi   | vehicle           | table | ivan-server | permanent   | heap          | 16 kB      | Транспортное средство
+(27 rows)
+
+                List of relations
+ Schema |       Name        | Type |    Owner    
+--------+-------------------+------+-------------
+ zhbi   | v_order_status    | view | ivan-server
+ zhbi   | v_production_plan | view | ivan-server
+ zhbi   | v_warehouse_stock | view | ivan-server
+(3 rows)
+
+                                                               List of functions
+ Schema |          Name          |                               Result data type                               |  Argument data types   | Type 
+--------+------------------------+------------------------------------------------------------------------------+------------------------+------
+ zhbi   | fn_check_placement     | trigger                                                                      |                        | func
+ zhbi   | fn_check_shipment_item | trigger                                                                      |                        | func
+ zhbi   | fn_check_task          | trigger                                                                      |                        | func
+ zhbi   | fn_material_need       | TABLE(material character varying, need numeric, stock numeric, lack numeric) | p_from date, p_to date | func
+ zhbi   | fn_order_status_audit  | trigger                                                                      |                        | func
+ zhbi   | fn_write_off_materials | trigger                                                                      |                        | func
+(6 rows)
+
+                                                          List of data types
+ Schema |         Name         |                                              Description                                              
+--------+----------------------+-------------------------------------------------------------------------------------------------------
+ zhbi   | zhbi.batch_status    | 
+ zhbi   | zhbi.email_addr      | 
+ zhbi   | zhbi.form_state      | 
+ zhbi   | zhbi.inn_code        | ИНН: 10 цифр (юрлицо) или 12 (ИП)
+ zhbi   | zhbi.item_status     | 
+ zhbi   | zhbi.line_technology | 
+ zhbi   | zhbi.material_kind   | 
+ zhbi   | zhbi.nonneg_num      | 
+ zhbi   | zhbi.order_status    | 
+ zhbi   | zhbi.percent_val     | 
+ zhbi   | zhbi.plate_no        | Госномер РФ: буква, 3 цифры, 2 буквы, регион 2–3 цифры (буквы — кириллица, имеющие латинские аналоги)
+ zhbi   | zhbi.pos_num         | 
+ zhbi   | zhbi.pos_qty         | 
+ zhbi   | zhbi.recipe_status   | 
+ zhbi   | zhbi.strength_kind   | 
+ zhbi   | zhbi.task_status     | 
+ zhbi   | zhbi.test_method     | 
+(17 rows)
+
+                                                                          List of domains
+ Schema |    Name     |          Type          | Collation | Nullable | Default |                                       Check                                       
+--------+-------------+------------------------+-----------+----------+---------+-----------------------------------------------------------------------------------
+ zhbi   | email_addr  | character varying(120) |           |          |         | CHECK (VALUE::text ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'::text)
+ zhbi   | inn_code    | character varying(12)  |           |          |         | CHECK (VALUE::text ~ '^([0-9]{10}|[0-9]{12})$'::text)
+ zhbi   | nonneg_num  | numeric(14,3)          |           |          |         | CHECK (VALUE >= 0::numeric)
+ zhbi   | percent_val | smallint               |           |          |         | CHECK (VALUE >= 1 AND VALUE <= 100)
+ zhbi   | plate_no    | character varying(9)   |           |          |         | CHECK (VALUE::text ~ '^[АВЕКМНОРСТУХ][0-9]{3}[АВЕКМНОРСТУХ]{2}[0-9]{2,3}$'::text)
+ zhbi   | pos_num     | numeric(12,3)          |           |          |         | CHECK (VALUE > 0::numeric)
+ zhbi   | pos_qty     | integer                |           |          |         | CHECK (VALUE > 0)
+(7 rows)
+
+          List of roles
+     Role name     |  Attributes  
+-------------------+--------------
+ zhbi_app          | 
+ zhbi_manager      | Cannot login
+ zhbi_qc           | Cannot login
+ zhbi_reader       | Cannot login
+ zhbi_storekeeper  | Cannot login
+ zhbi_technologist | Cannot login
+
+                                                               Access privileges
+ Schema |               Name                |   Type   |          Access privileges           |          Column privileges          | Policies 
+--------+-----------------------------------+----------+--------------------------------------+-------------------------------------+----------
+ zhbi   | batch                             | table    | "ivan-server"=arwdDxt/"ivan-server" +| qc_employee_id:                    +| 
+        |                                   |          | zhbi_technologist=arw/"ivan-server" +|   zhbi_qc=w/"ivan-server"          +| 
+        |                                   |          | zhbi_qc=r/"ivan-server"             +| status:                            +| 
+        |                                   |          | zhbi_storekeeper=r/"ivan-server"     |   zhbi_qc=w/"ivan-server"          +| 
+        |                                   |          |                                      | quality_doc_no:                    +| 
+        |                                   |          |                                      |   zhbi_qc=w/"ivan-server"           | 
+ zhbi   | batch_batch_id_seq                | sequence |                                      |                                     | 
+ zhbi   | concrete_class                    | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_reader=r/"ivan-server"          |                                     | 
+ zhbi   | curing_chamber                    | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_reader=r/"ivan-server"          |                                     | 
+ zhbi   | curing_chamber_chamber_id_seq     | sequence |                                      |                                     | 
+ zhbi   | customer                          | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_manager=arw/"ivan-server"       |                                     | 
+ zhbi   | customer_customer_id_seq          | sequence |                                      |                                     | 
+ zhbi   | customer_order                    | table    | "ivan-server"=arwdDxt/"ivan-server" +| status:                            +| 
+        |                                   |          | zhbi_manager=arw/"ivan-server"      +|   zhbi_technologist=w/"ivan-server"+| 
+        |                                   |          | zhbi_technologist=r/"ivan-server"   +|   zhbi_storekeeper=w/"ivan-server"  | 
+        |                                   |          | zhbi_storekeeper=r/"ivan-server"     |                                     | 
+ zhbi   | customer_order_order_id_seq       | sequence |                                      |                                     | 
+ zhbi   | employee                          | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_technologist=r/"ivan-server"   +|                                     | 
+        |                                   |          | zhbi_qc=r/"ivan-server"              |                                     | 
+ zhbi   | employee_employee_id_seq          | sequence |                                      |                                     | 
+ zhbi   | form                              | table    | "ivan-server"=arwdDxt/"ivan-server" +| state:                             +| 
+        |                                   |          | zhbi_reader=r/"ivan-server"          |   zhbi_technologist=w/"ivan-server" | 
+ zhbi   | form_form_id_seq                  | sequence |                                      |                                     | 
+ zhbi   | form_type                         | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_reader=r/"ivan-server"          |                                     | 
+ zhbi   | form_type_form_type_id_seq        | sequence |                                      |                                     | 
+ zhbi   | material                          | table    | "ivan-server"=arwdDxt/"ivan-server" +| stock:                             +| 
+        |                                   |          | zhbi_reader=r/"ivan-server"          |   zhbi_storekeeper=w/"ivan-server"  | 
+ zhbi   | material_material_id_seq          | sequence |                                      |                                     | 
+ zhbi   | material_movement                 | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_technologist=r/"ivan-server"   +|                                     | 
+        |                                   |          | zhbi_storekeeper=ar/"ivan-server"    |                                     | 
+ zhbi   | material_movement_movement_id_seq | sequence |                                      |                                     | 
+ zhbi   | order_item                        | table    | "ivan-server"=arwdDxt/"ivan-server" +| status:                            +| 
+        |                                   |          | zhbi_manager=arwd/"ivan-server"     +|   zhbi_technologist=w/"ivan-server" | 
+        |                                   |          | zhbi_technologist=r/"ivan-server"   +|                                     | 
+        |                                   |          | zhbi_storekeeper=r/"ivan-server"     |                                     | 
+ zhbi   | order_status_log                  | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_manager=r/"ivan-server"         |                                     | 
+ zhbi   | order_status_log_log_id_seq       | sequence |                                      |                                     | 
+ zhbi   | placement                         | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_storekeeper=arwd/"ivan-server"  |                                     | 
+ zhbi   | product                           | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_reader=r/"ivan-server"          |                                     | 
+ zhbi   | product_kind                      | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_reader=r/"ivan-server"          |                                     | 
+ zhbi   | product_kind_kind_id_seq          | sequence |                                      |                                     | 
+ zhbi   | product_product_id_seq            | sequence |                                      |                                     | 
+ zhbi   | product_spec                      | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_technologist=arw/"ivan-server"  |                                     | 
+ zhbi   | production_line                   | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_reader=r/"ivan-server"          |                                     | 
+ zhbi   | production_line_line_id_seq       | sequence |                                      |                                     | 
+ zhbi   | production_task                   | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_technologist=arwd/"ivan-server" |                                     | 
+ zhbi   | production_task_task_id_seq       | sequence |                                      |                                     | 
+ zhbi   | recipe                            | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_technologist=arw/"ivan-server"  |                                     | 
+ zhbi   | recipe_component                  | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_technologist=arw/"ivan-server"  |                                     | 
+ zhbi   | recipe_recipe_id_seq              | sequence |                                      |                                     | 
+ zhbi   | schema_migration                  | table    |                                      |                                     | 
+ zhbi   | shipment                          | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_manager=r/"ivan-server"        +|                                     | 
+        |                                   |          | zhbi_storekeeper=ar/"ivan-server"    |                                     | 
+ zhbi   | shipment_item                     | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_manager=r/"ivan-server"        +|                                     | 
+        |                                   |          | zhbi_storekeeper=ar/"ivan-server"    |                                     | 
+ zhbi   | shipment_shipment_id_seq          | sequence |                                      |                                     | 
+ zhbi   | storage_place                     | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_reader=r/"ivan-server"          |                                     | 
+ zhbi   | storage_place_place_id_seq        | sequence |                                      |                                     | 
+ zhbi   | strength_test                     | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_qc=arw/"ivan-server"            |                                     | 
+ zhbi   | strength_test_test_id_seq         | sequence |                                      |                                     | 
+ zhbi   | test_result                       | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_qc=arw/"ivan-server"            |                                     | 
+ zhbi   | v_order_status                    | view     | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_reader=r/"ivan-server"          |                                     | 
+ zhbi   | v_production_plan                 | view     | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_reader=r/"ivan-server"          |                                     | 
+ zhbi   | v_warehouse_stock                 | view     | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_reader=r/"ivan-server"          |                                     | 
+ zhbi   | vehicle                           | table    | "ivan-server"=arwdDxt/"ivan-server" +|                                     | 
+        |                                   |          | zhbi_reader=r/"ivan-server"          |                                     | 
+ zhbi   | vehicle_vehicle_id_seq            | sequence |                                      |                                     | 
+(49 rows)
+

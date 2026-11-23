@@ -1,0 +1,72 @@
+# 2026-11-23 23:37:10 MSK ivan-server-H370HD3 ivan-server
+-rw-rw-r-- 1 ivan-server ivan-server 114424 Nov 23 23:37 /home/ivan-server/praktika_zhbi/repo/../backup/zhbi_factory_20261123_2337.dump
+;
+; Archive created at 2026-11-23 23:37:10 MSK
+;     dbname: zhbi_factory
+;     TOC Entries: 308
+;     Compression: gzip
+;     Dump Version: 1.15-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+;     Dumped by pg_dump version: 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+;
+;
+; Selected TOC Entries:
+;
+6; 2615 52709 SCHEMA - zhbi ivan-server
+3858; 0 0 COMMENT - SCHEMA zhbi ivan-server
+3859; 0 0 ACL - SCHEMA zhbi ivan-server
+916; 1247 52774 TYPE zhbi batch_status ivan-server
+952; 1247 52830 DOMAIN zhbi email_addr ivan-server
+БД zhbi_factory_restore_test уже есть — восстанавливаю с --clean --if-exists (объекты только этой БД)
+restore exit code: 0
+batch                     4      4 OK
+concrete_class            2      2 OK
+curing_chamber            3      3 OK
+customer                  4      4 OK
+customer_order            5      5 OK
+employee                  4      4 OK
+form                     17     17 OK
+form_type                 5      5 OK
+material                  6      6 OK
+material_movement         0      0 OK
+order_item                6      6 OK
+order_status_log          5      5 OK
+placement                 6      6 OK
+product                   5      5 OK
+product_kind              5      5 OK
+product_spec              5      5 OK
+production_line           1      1 OK
+production_task          65     65 OK
+recipe                    2      2 OK
+recipe_component         10     10 OK
+schema_migration          8      8 OK
+shipment                  1      1 OK
+shipment_item             1      1 OK
+storage_place             6      6 OK
+strength_test             3      3 OK
+test_result              17     17 OK
+vehicle                   3      3 OK
+Число строк во всех таблицах совпадает
+--- проверка представлений и функций в восстановленной БД
+ order_no |       customer       | order_date |  due_date  |     status     | ordered | planned | shipped |  ready_on  |     due_risk     
+----------+----------------------+------------+------------+----------------+---------+---------+---------+------------+------------------
+ З-099    | ООО «СтройМонтаж»    | 2026-11-16 | 2026-11-28 | отгружен       |       0 |       0 |       0 |            | 
+ З-101    | ООО «СтройМонтаж»    | 2026-11-23 | 2026-12-07 | принят         |      78 |      78 |       0 | 2026-12-06 | в срок
+ З-102    | АО «ФундаментПроект» | 2026-11-20 | 2026-12-05 | в производстве |      40 |      40 |       2 | 2026-12-06 | риск срыва срока
+ З-103    | ООО «СвайСтрой»      | 2026-11-23 | 2026-12-06 | принят         |      24 |      24 |       0 | 2026-12-06 | в срок
+ З-104    | МУП «Водоканал»      | 2026-11-24 | 2026-12-03 | в производстве |      15 |      15 |       0 | 2026-12-04 | риск срыва срока
+(5 rows)
+
+      material      |  need   |   stock    | lack 
+--------------------+---------+------------+------
+ Арматура А500С     |  3030.0 |   3500.000 |    0
+ Вода               | 12111.5 |  50000.000 |    0
+ Песок              | 50098.3 |  90000.000 |    0
+ Пластификатор      |   218.7 |    250.000 |    0
+ Цемент ЦЕМ I 42,5Н | 23521.6 |  30000.000 |    0
+ Щебень 5-20        | 75814.6 | 120000.000 |    0
+(6 rows)
+

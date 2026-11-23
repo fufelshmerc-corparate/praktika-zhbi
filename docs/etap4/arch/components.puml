@@ -1,0 +1,48 @@
+@startuml components
+skinparam defaultFontName "DejaVu Sans"
+skinparam componentStyle rectangle
+title Диаграмма компонентов «ЖБИ-Заказ» (этап 4)
+
+actor "Технолог" as tech
+actor "ОТК" as qc
+actor "Кладовщик" as store
+actor "Менеджер" as man
+
+package "Python-реализация (процедурная)" {
+  [main.py\nконсольное меню / --demo] as pymain
+  [scheduling / materials / strength /\nwarehouse / shipping / orders\n(алгоритмы А1–А5)] as pyalg
+  [demo_data\n(встроенные данные)] as pydemo
+  [db.py\nload_data(), psycopg 3] as pydb
+}
+
+package "Java-реализация (ООП)" {
+  [Main\nконсоль / --demo] as jmain
+  [service: EddScheduler, MaterialPlanner,\nStrengthAssessmentService, WarehouseService,\nLoadPlanner, OrderService] as jsvc
+  interface "DataProvider" as dp
+  [InMemoryDataProvider\n(DemoData)] as jmem
+  [JdbcDataProvider +\nJdbcOrderRepository\n(JDBC, pgjdbc)] as jjdbc
+}
+
+database "PostgreSQL 16\nБД zhbi_factory, схема zhbi" as pg {
+  [таблицы 24 сущностей\n+ журналы] as tbl
+  [представления\nv_production_plan, v_warehouse_stock,\nv_order_status] as views
+  [функции и триггеры\nfn_material_need, проверки,\nсписание материалов, аудит] as trg
+  [роли zhbi_technologist, zhbi_qc,\nzhbi_storekeeper, zhbi_manager,\nzhbi_reader, zhbi_app] as roles
+}
+
+pymain --> pyalg
+pymain --> pydemo
+pymain --> pydb : --db
+pydb --> pg : libpq (сокет / TCP 5432)
+jmain --> jsvc
+jsvc --> dp
+dp <|.. jmem
+dp <|.. jjdbc
+jjdbc --> pg : JDBC (TCP 5432)
+tech --> pg : DBeaver / psql\n(SET ROLE zhbi_technologist)
+qc --> pg
+store --> pg
+man --> pg
+tech ..> pymain
+man ..> jmain
+@enduml

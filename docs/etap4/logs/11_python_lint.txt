@@ -1,0 +1,21 @@
+# 2026-11-23 23:36:58 MSK ivan-server-H370HD3 ivan-server
+--- ruff check
+All checks passed!
+--- pycodestyle
+pycodestyle: 0 замечаний
+--- pyflakes
+pyflakes: 0 замечаний
+--- pylint
+/home/ivan-server/praktika_zhbi/tools/venv/lib/python3.12/site-packages/pylint/__init__.py:34: ReporterWarning: Both NO_COLOR and FORCE_COLOR are set! (disabling colors)
+  PylintRun(argv or sys.argv[1:])
+************* Module zhbi.warehouse
+src/zhbi/warehouse.py:14:0: R0913: Too many arguments (7/5) (too-many-arguments)
+src/zhbi/warehouse.py:14:0: R0917: Too many positional arguments (7/5) (too-many-positional-arguments)
+************* Module zhbi.scheduling
+src/zhbi/scheduling.py:13:0: R0913: Too many arguments (6/5) (too-many-arguments)
+src/zhbi/scheduling.py:13:0: R0917: Too many positional arguments (6/5) (too-many-positional-arguments)
+src/zhbi/scheduling.py:13:0: R0914: Too many local variables (30/15) (too-many-locals)
+
+------------------------------------------------------------------
+Your code has been rated at 9.83/10 (previous run: 9.83/10, +0.00)
+

@@ -1,0 +1,14 @@
+INSTRUCTION  покрыто  4317 из  4500 =  95.9 %
+BRANCH       покрыто   174 из   200 =  87.0 %
+LINE         покрыто   666 из   703 =  94.7 %
+METHOD       покрыто   212 из   224 =  94.6 %
+
+По пакетам (строки):
+  ru.mirea.zhbi                 107/ 122 =  87.7 %
+  ru.mirea.zhbi.data            131/ 135 =  97.0 %
+  ru.mirea.zhbi.exception         8/   8 = 100.0 %
+  ru.mirea.zhbi.factory           8/   8 = 100.0 %
+  ru.mirea.zhbi.model           136/ 147 =  92.5 %
+  ru.mirea.zhbi.repository       43/  47 =  91.5 %
+  ru.mirea.zhbi.service         217/ 220 =  98.6 %
+  ru.mirea.zhbi.util             16/  16 = 100.0 %

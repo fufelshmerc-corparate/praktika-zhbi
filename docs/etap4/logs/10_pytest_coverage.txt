@@ -1,0 +1,109 @@
+# 2026-11-23 23:36:56 MSK ivan-server-H370HD3 ivan-server
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ivan-server/praktika_zhbi/tools/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/ivan-server/praktika_zhbi/repo/python
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.14.8
+collecting ... collected 83 items
+
+tests/test_algorithms.py::test_edd_respects_form_and_chamber_limits PASSED [  1%]
+tests/test_algorithms.py::test_edd_earliest_due_first_on_day_one PASSED  [  2%]
+tests/test_algorithms.py::test_materials_and_deficit PASSED              [  3%]
+tests/test_algorithms.py::test_strength_scheme_g_accept_and_reject PASSED [  4%]
+tests/test_algorithms.py::test_strength_scheme_v_for_20_values PASSED    [  6%]
+tests/test_algorithms.py::test_warehouse_stack_limits_and_pick PASSED    [  7%]
+tests/test_algorithms.py::test_ffd_capacity PASSED                       [  8%]
+tests/test_algorithms.py::test_orders_search PASSED                      [  9%]
+tests/test_boundaries.py::test_a1_empty_order_list_gives_empty_plan PASSED [ 10%]
+tests/test_boundaries.py::test_a1_exact_form_capacity_in_one_day PASSED  [ 12%]
+tests/test_boundaries.py::test_a1_one_more_unit_needs_second_day PASSED  [ 13%]
+tests/test_boundaries.py::test_a1_horizon_exceeded_leaves_unplaced PASSED [ 14%]
+tests/test_boundaries.py::test_a1_chamber_capacity_is_binding PASSED     [ 15%]
+tests/test_boundaries.py::test_a1_unknown_mark_raises PASSED             [ 16%]
+tests/test_boundaries.py::test_a2_empty_items_no_need PASSED             [ 18%]
+tests/test_boundaries.py::test_a2_stock_exactly_equal_is_not_deficit PASSED [ 19%]
+tests/test_boundaries.py::test_a2_missing_material_is_full_deficit PASSED [ 20%]
+tests/test_boundaries.py::test_a3_single_value_rejected_with_error PASSED [ 21%]
+tests/test_boundaries.py::test_a3_two_values_scheme_g_needs_three PASSED [ 22%]
+tests/test_boundaries.py::test_a3_boundary_19_and_20_values PASSED       [ 24%]
+tests/test_boundaries.py::test_a3_scheme_v_inadmissible_variation PASSED [ 25%]
+tests/test_boundaries.py::test_a3_min_below_norm_rejects PASSED          [ 26%]
+tests/test_boundaries.py::test_a3_interpolation_bounds PASSED            [ 27%]
+tests/test_boundaries.py::test_a3_std_dev_by_range PASSED                [ 28%]
+tests/test_boundaries.py::test_a4_zero_quantity_places_nothing PASSED    [ 30%]
+tests/test_boundaries.py::test_a4_negative_quantity_rejected PASSED      [ 31%]
+tests/test_boundaries.py::test_a4_stack_over_new_limit_gets_no_units PASSED [ 32%]
+tests/test_boundaries.py::test_a4_overflow_returns_rest PASSED           [ 33%]
+tests/test_boundaries.py::test_a4_pick_more_than_available PASSED        [ 34%]
+tests/test_boundaries.py::test_a5_unit_heavier_than_any_vehicle PASSED   [ 36%]
+tests/test_boundaries.py::test_a5_exact_fill_with_float_masses PASSED    [ 37%]
+tests/test_boundaries.py::test_a5_no_vehicles PASSED                     [ 38%]
+tests/test_boundaries.py::test_orders_find_in_empty_and_edges PASSED     [ 39%]
+tests/test_boundaries.py::test_orders_filter_empty_set PASSED            [ 40%]
+tests/test_db.py::test_db_data_equals_demo_data[PLAN_START] PASSED       [ 42%]
+tests/test_db.py::test_db_data_equals_demo_data[PRODUCTS] PASSED         [ 43%]
+tests/test_db.py::test_db_data_equals_demo_data[CONCRETE_CLASSES] PASSED [ 44%]
+tests/test_db.py::test_db_data_equals_demo_data[RECIPES] PASSED          [ 45%]
+tests/test_db.py::test_db_data_equals_demo_data[MATERIAL_STOCK] PASSED   [ 46%]
+tests/test_db.py::test_db_data_equals_demo_data[REBAR_MATERIAL] PASSED   [ 48%]
+tests/test_db.py::test_db_data_equals_demo_data[FORMS] PASSED            [ 49%]
+tests/test_db.py::test_db_data_equals_demo_data[CHAMBER_CAPACITY] PASSED [ 50%]
+tests/test_db.py::test_db_data_equals_demo_data[ORDER_ITEMS] PASSED      [ 51%]
+tests/test_db.py::test_db_data_equals_demo_data[ORDERS] PASSED           [ 53%]
+tests/test_db.py::test_db_data_equals_demo_data[STRENGTH_SERIES] PASSED  [ 54%]
+tests/test_db.py::test_db_data_equals_demo_data[STACKS] PASSED           [ 55%]
+tests/test_db.py::test_db_data_equals_demo_data[VEHICLES] PASSED         [ 56%]
+tests/test_db.py::test_db_data_equals_demo_data[WAREHOUSE_BATCHES] PASSED [ 57%]
+tests/test_db.py::test_plan_from_db_equals_inmemory PASSED               [ 59%]
+tests/test_db.py::test_tasks_in_db_equal_a1_plan PASSED                  [ 60%]
+tests/test_db.py::test_view_ready_date_equals_a1 PASSED                  [ 61%]
+tests/test_db.py::test_material_need_function_equals_a2 PASSED           [ 62%]
+tests/test_db.py::test_check_positive_quantity PASSED                    [ 63%]
+tests/test_db.py::test_not_null_mark PASSED                              [ 65%]
+tests/test_db.py::test_unique_order_no PASSED                            [ 66%]
+tests/test_db.py::test_fk_unknown_product PASSED                         [ 67%]
+tests/test_db.py::test_fk_restrict_delete_customer_with_orders PASSED    [ 68%]
+tests/test_db.py::test_cascade_delete_order_removes_items_and_tasks PASSED [ 69%]
+tests/test_db.py::test_domain_inn[123] PASSED                            [ 71%]
+tests/test_db.py::test_domain_inn[77000000011] PASSED                    [ 72%]
+tests/test_db.py::test_domain_inn[77000000AB] PASSED                     [ 73%]
+tests/test_db.py::test_domain_plate PASSED                               [ 74%]
+tests/test_db.py::test_due_date_not_before_order_date PASSED             [ 75%]
+tests/test_db.py::test_only_one_approved_recipe_per_class PASSED         [ 77%]
+tests/test_db.py::test_accepted_batch_needs_quality_doc PASSED           [ 78%]
+tests/test_db.py::test_form_one_shift_per_day PASSED                     [ 79%]
+tests/test_db.py::test_trigger_forbids_shipping_rejected_batch PASSED    [ 80%]
+tests/test_db.py::test_trigger_allows_accepted_batch_and_updates_stock_view PASSED [ 81%]
+tests/test_db.py::test_trigger_forbids_overload PASSED                   [ 83%]
+tests/test_db.py::test_trigger_forbids_more_than_on_hand PASSED          [ 84%]
+tests/test_db.py::test_trigger_forbids_mark_not_in_order PASSED          [ 85%]
+tests/test_db.py::test_trigger_placement_foreign_mark_and_overflow PASSED [ 86%]
+tests/test_db.py::test_trigger_chamber_capacity PASSED                   [ 87%]
+tests/test_db.py::test_trigger_write_off_materials PASSED                [ 89%]
+tests/test_db.py::test_trigger_write_off_fails_without_stock PASSED      [ 90%]
+tests/test_db.py::test_trigger_audit_order_status PASSED                 [ 91%]
+tests/test_db.py::test_role_manager_can_create_order_but_not_batch PASSED [ 92%]
+tests/test_db.py::test_role_qc_accepts_batch_but_cannot_change_quantity PASSED [ 93%]
+tests/test_db.py::test_role_storekeeper_cannot_read_customers PASSED     [ 95%]
+tests/test_db.py::test_role_technologist_forming_writes_off_via_definer PASSED [ 96%]
+tests/test_main.py::test_demo_runs_all_sections PASSED                   [ 97%]
+tests/test_main.py::test_menu_unknown_choice_and_exit PASSED             [ 98%]
+tests/test_main.py::test_demo_from_db_equals_memory PASSED               [100%]
+
+============================== 83 passed in 0.72s ==============================
+Name                     Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------
+main.py                     80      2     26      2    96%   48, 129
+src/zhbi/__init__.py         0      0      0      0   100%
+src/zhbi/db.py              36      0      6      0   100%
+src/zhbi/demo_data.py       15      0      0      0   100%
+src/zhbi/materials.py       17      0      8      0   100%
+src/zhbi/orders.py          10      0      2      0   100%
+src/zhbi/scheduling.py      42      0     16      0   100%
+src/zhbi/shipping.py        17      0      8      0   100%
+src/zhbi/strength.py        49      0     18      0   100%
+src/zhbi/warehouse.py       33      0     16      0   100%
+--------------------------------------------------------------------
+TOTAL                      299      2    100      2    99%

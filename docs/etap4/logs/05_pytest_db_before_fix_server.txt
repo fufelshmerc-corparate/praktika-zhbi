@@ -1,0 +1,30 @@
+2026-11-23 23:24:16 MSK
+ivan-server-H370HD3
+..........................................F.....F.F..................... [ 90%]
+........                                                                 [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert [('З-101', 1,...2026, 12, 3))] == [('З-101', 1,...2026, 12, 4))]
+      
+      At index 5 diff: ('З-104', 2, 'ПК 60.12-8', 6, datetime.date(2026, 12, 3)) != ('З-104', 2, 'ПК 60.12-8', 6, datetime.date(2026, 12, 4))
+      Use -v to get more diff
+/home/ivan-server/praktika_zhbi/repo/python/tests/test_db.py:58: AssertionError: assert [('З-101', 1,...2026, 12, 3))] == [('З-101', 1,...2026, 12, 4))]
+E   AssertionError: assert ([{'day': dat...0, ...}, ...}) == ([{'day': dat...0, ...}, ...})
+      
+      At index 1 diff: {('З-101', 1): {'mark': 'ПК 60.12-8', 'due': datetime.date(2026, 12, 7), 'ready': datetime.date(2026, 12, 6), 'late_days': 0, 'unplaced': 0}, ('З-101', 2): {'mark': '2ПБ 19-3', 'due': datetime.date(2026, 12, 7), 'ready': datetime.date(2026, 12, 4), 'late_days': 0, 'unplaced': 0}, ('З-102', 1): {'mark': 'ФБС 24.4.6-Т', 'due': datetime.date(2026, 12, 5), 'ready': datetime.date(2026, 12, 6), 'late_days': 1, 'unplaced': 0}, ('З-103', 1): {'mark': 'С 90.30-8', 'due': datetime.date(2026, 12, 6), 'ready': datetime.date(2026, 12, 6), 'late_days': 0, 'unplaced':...
+      
+      ...Full output truncated, use '-vv' to show
+/home/ivan-server/praktika_zhbi/repo/python/tests/test_db.py:65: AssertionError: assert ([{'day': dat...0, ...}, ...}) == ([{'day': dat...0, ...}, ...})
+E   AssertionError: assert {'З-101': dat...(2026, 12, 3)} == {'З-101': dat...(2026, 12, 4)}
+      
+      Differing items:
+      {'З-102': datetime.date(2026, 12, 5)} != {'З-102': datetime.date(2026, 12, 6)}
+      {'З-104': datetime.date(2026, 12, 3)} != {'З-104': datetime.date(2026, 12, 4)}
+      {'З-101': datetime.date(2026, 12, 5)} != {'З-101': datetime.date(2026, 12, 6)}
+      {'З-103': datetime.date(2026, 12, 5)} != {'З-103': datetime.date(2026, 12, 6)}
+      Use -v to get more diff
+/home/ivan-server/praktika_zhbi/repo/python/tests/test_db.py:88: AssertionError: assert {'З-101': dat...(2026, 12, 3)} == {'З-101': dat...(2026, 12, 4)}
+=========================== short test summary info ============================
+FAILED tests/test_db.py::test_db_data_equals_demo_data[ORDER_ITEMS] - Asserti...
+FAILED tests/test_db.py::test_plan_from_db_equals_inmemory - AssertionError: ...
+FAILED tests/test_db.py::test_view_ready_date_equals_a1 - AssertionError: ass...
+3 failed, 77 passed in 0.48s

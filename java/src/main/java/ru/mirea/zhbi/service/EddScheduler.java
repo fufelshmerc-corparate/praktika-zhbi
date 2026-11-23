@@ -9,6 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
+import java.util.Queue;
 import ru.mirea.zhbi.exception.ZhbiException;
 import ru.mirea.zhbi.model.ItemSummary;
 import ru.mirea.zhbi.model.OrderItem;
@@ -79,7 +80,7 @@ public class EddScheduler implements Scheduler {
         throw new ZhbiException("Нет форм типа " + type + " для изделия " + item.mark());
       }
     }
-    PriorityQueue<Task> heap = new PriorityQueue<>(EDD_ORDER);
+    Queue<Task> heap = new PriorityQueue<>(EDD_ORDER);
     items.forEach(i -> heap.add(new Task(i)));
     List<PlanRow> plan = new ArrayList<>();
     Map<String, Integer> lastDay = new HashMap<>();

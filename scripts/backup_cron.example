@@ -1,0 +1,5 @@
+# Пример расписания резервного копирования БД zhbi_factory (crontab -e пользователя ОС).
+# Ежедневно в 02:30 — полный дамп в формате custom, хранение 14 дней.
+30 2 * * * pg_dump -Fc -d zhbi_factory -f "$HOME/praktika_zhbi/backup/zhbi_factory_$(date +\%Y\%m\%d).dump" && find "$HOME/praktika_zhbi/backup" -name 'zhbi_factory_*.dump' -mtime +14 -delete
+# Еженедельно в воскресенье в 03:00 — пробное восстановление в отдельную БД и сверка числа строк
+0 3 * * 0 cd "$HOME/praktika_zhbi/repo" && OUT="$HOME/praktika_zhbi/logs/weekly" scripts/run_checks.sh >/dev/null 2>&1

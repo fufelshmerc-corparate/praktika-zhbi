@@ -1,0 +1,11 @@
+[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0
+[INFO] PMD version: 7.17.0
+[WARNING] PMD Failure: ru.mirea.zhbi.data.JdbcDataProvider:64 Rule:PreserveStackTrace Priority:3 Thrown exception does not preserve the stack trace of exception 'e' on all code paths.
+[WARNING] PMD Failure: ru.mirea.zhbi.model.FormType:10 Rule:DanglingJavadoc Priority:3 Javadoc comment does not belong to any class, method or field.
+[WARNING] PMD Failure: ru.mirea.zhbi.repository.JdbcOrderRepository:65 Rule:PreserveStackTrace Priority:3 Thrown exception does not preserve the stack trace of exception 'e' on all code paths.
+[WARNING] PMD Failure: ru.mirea.zhbi.repository.JdbcOrderRepository:77 Rule:PreserveStackTrace Priority:3 Thrown exception does not preserve the stack trace of exception 'e' on all code paths.
+[WARNING] PMD Failure: ru.mirea.zhbi.repository.JdbcOrderRepository:91 Rule:PreserveStackTrace Priority:3 Thrown exception does not preserve the stack trace of exception 'e' on all code paths.
+[WARNING] PMD Failure: ru.mirea.zhbi.service.EddScheduler:82 Rule:LooseCoupling Priority:3 Avoid using implementation types like 'PriorityQueue'; use the interface instead.
+[WARNING] PMD Failure: ru.mirea.zhbi.service.WarehouseService:89 Rule:LooseCoupling Priority:3 Avoid using implementation types like 'PriorityQueue'; use the interface instead.
+[WARNING] PMD Failure: ru.mirea.zhbi.service.WarehouseService:104 Rule:LooseCoupling Priority:3 Avoid using implementation types like 'PriorityQueue'; use the interface instead.
+[WARNING] PMD 7.17.0 has found 8 violations. For more details see: /workspace/praktika_zhbi/repo/java/target/pmd.xml

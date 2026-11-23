@@ -13,7 +13,9 @@
 |-----------|------------|
 | `python/` | процедурная реализация алгоритмов (Python 3.12+), тесты `pytest` |
 | `java/`   | объектно-ориентированная реализация (Java 17+, Maven), тесты JUnit 5 |
-| `db/`     | физическая модель данных PostgreSQL 16: DDL, миграции, тестовые данные |
+| `db/`     | физическая модель данных PostgreSQL 16: миграции V001…, демо-данные, типовые запросы, `deploy.sh` |
+| `scripts/`| `run_checks.sh` — полный прогон проверок; пример расписания резервного копирования |
+| `.github/workflows/` | CI (GitHub Actions; совместим с GitVerse CI/CD) |
 | `docs/`   | отчёты по этапам, BPMN-диаграммы, схемы алгоритмов, модели данных |
 
 ## Правила работы
@@ -26,14 +28,34 @@
 
 ## Быстрый старт
 
+Нужны PostgreSQL 16, Python 3.11+, JDK 17+ и Maven 3.9. Параметры подключения — только через
+переменные окружения (шаблон — `.env.example`; файл `.env` в git не попадает).
+
 ```bash
+cp .env.example ~/zhbi.env && chmod 600 ~/zhbi.env   # вписать свои значения
+set -a; . ~/zhbi.env; set +a
+
+# БД: создать zhbi_factory и применить миграции V001… (повторный запуск безопасен)
+bash db/deploy.sh
+psql -d zhbi_factory -X -f db/queries.sql          # типовые запросы и EXPLAIN ANALYZE
+
 # Python
-cd python && python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && pytest
+cd python && python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+python main.py --demo            # встроенные данные
+python main.py --demo --db       # данные из БД
+ZHBI_TEST_DB=1 pytest            # без ZHBI_TEST_DB тесты БД пропускаются
+cd ..
+
 # Java
-cd java && mvn -q test
-# БД
-psql -U postgres -c "CREATE DATABASE zhbi;" && psql -U postgres -d zhbi -f db/migrations/V001__init.sql
+cd java && mvn verify            # Checkstyle, JUnit 5, JaCoCo, PMD
+java -jar target/zhbi-order-0.4.0.jar --demo --db
+cd ..
+
+# Всё сразу (тесты, покрытие, метрики, резервная копия и проверка восстановления)
+ENV_FILE=~/zhbi.env OUT=../logs scripts/run_checks.sh
 ```
+
+Документация по этапам — `docs/etap1` … `docs/etap4`, история изменений — `CHANGELOG.md`.
 
 ## Лицензия
 
