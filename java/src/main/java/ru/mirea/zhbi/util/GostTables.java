@@ -1,5 +1,6 @@
 package ru.mirea.zhbi.util;
 
+import java.util.Collections;
 import java.util.Map;
 import java.util.NavigableMap;
 import java.util.TreeMap;
@@ -33,7 +34,7 @@ public final class GostTables {
     for (int i = 0; i < pairs.length; i += 2) {
       map.put(pairs[i], pairs[i + 1]);
     }
-    return java.util.Collections.unmodifiableNavigableMap(map);
+    return Collections.unmodifiableNavigableMap(map);
   }
 
   /**
