@@ -47,7 +47,7 @@ public class WarehouseService {
    * @param qty количество, шт
    * @param maxStack предельное число изделий марки в штабеле
    * @return размещение
-   * @throws IllegalArgumentException если qty < 0 или maxStack <= 0
+   * @throws IllegalArgumentException если {@code qty < 0} или {@code maxStack <= 0}
    */
   public Placement place(String mark, String batchId, LocalDate made, int qty, int maxStack) {
     if (qty < 0 || maxStack <= 0) {
