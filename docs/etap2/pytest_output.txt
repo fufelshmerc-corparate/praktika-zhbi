@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/tools/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/praktika_zhbi/repo/python
+collecting ... collected 8 items
+
+tests/test_algorithms.py::test_edd_respects_form_and_chamber_limits PASSED [ 12%]
+tests/test_algorithms.py::test_edd_earliest_due_first_on_day_one PASSED  [ 25%]
+tests/test_algorithms.py::test_materials_and_deficit PASSED              [ 37%]
+tests/test_algorithms.py::test_strength_scheme_g_accept_and_reject PASSED [ 50%]
+tests/test_algorithms.py::test_strength_scheme_v_for_20_values PASSED    [ 62%]
+tests/test_algorithms.py::test_warehouse_stack_limits_and_pick PASSED    [ 75%]
+tests/test_algorithms.py::test_ffd_capacity PASSED                       [ 87%]
+tests/test_algorithms.py::test_orders_search PASSED                      [100%]
+
+============================== 8 passed in 0.02s ===============================

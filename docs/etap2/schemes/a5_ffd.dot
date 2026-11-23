@@ -1,0 +1,31 @@
+digraph G {
+graph [fontname="DejaVu Sans", labelloc=t, fontsize=14, label="Схема алгоритма А5. Загрузка машин методом First-Fit Decreasing", nodesep=0.5, ranksep=0.35, splines=ortho, pad=0.3];
+node [fontname="DejaVu Sans", fontsize=10, margin="0.15,0.06"];
+edge [fontname="DejaVu Sans", fontsize=9, arrowsize=0.7];
+s [shape=box, style="rounded", width=1.6, label="Начало"];
+in [shape=parallelogram, label="Изделия (марка, масса), машины\n(госномер, грузоподъёмность)"];
+srt [shape=box, label="Сортировать изделия\nпо убыванию массы; рейсы := ∅"];
+l [shape=hexagon, label="Для каждого изделия u"];
+ff [shape=box, label="Найти первый рейс L:\nзагрузка(L) + масса(u) ≤ грузоподъёмность"];
+d1 [shape=diamond, fixedsize=false, label="Рейс найден?"];
+add [shape=box, label="Добавить u в L"];
+d2 [shape=diamond, fixedsize=false, label="Есть свободная машина\nс грузоподъёмностью ≥ масса(u)?"];
+open [shape=box, label="Открыть рейс на первой\nтакой машине, добавить u"];
+rest [shape=box, label="Добавить u в «не вошедшие»"];
+out [shape=parallelogram, label="Рейсы с загрузкой, не вошедшие изделия"];
+e [shape=box, style="rounded", width=1.6, label="Конец"];
+s -> in [];
+in -> srt [];
+srt -> l [];
+l -> ff [xlabel="очередное"];
+ff -> d1 [];
+d1 -> add [xlabel="да"];
+d1 -> d2 [xlabel="нет"];
+d2 -> open [xlabel="да"];
+d2 -> rest [xlabel="нет"];
+add -> l [constraint=false];
+open -> l [constraint=false];
+rest -> l [constraint=false];
+l -> out [xlabel="все"];
+out -> e [];
+}

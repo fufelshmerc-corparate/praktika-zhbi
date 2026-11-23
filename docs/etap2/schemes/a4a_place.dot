@@ -1,0 +1,27 @@
+digraph G {
+graph [fontname="DejaVu Sans", labelloc=t, fontsize=14, label="Схема алгоритма А4 (а). Размещение партии по штабелям (first-fit, стек)", nodesep=0.5, ranksep=0.35, splines=ortho, pad=0.3];
+node [fontname="DejaVu Sans", fontsize=10, margin="0.15,0.06"];
+edge [fontname="DejaVu Sans", fontsize=9, arrowsize=0.7];
+s [shape=box, style="rounded", width=1.6, label="Начало"];
+in [shape=parallelogram, label="Штабели-стеки, правила мест, марка,\nпартия, дата, q, предельная высота h"];
+i0 [shape=box, label="размещение := ∅"];
+l [shape=hexagon, label="Для каждого штабеля s\nпо возрастанию номера"];
+d0 [shape=diamond, fixedsize=false, label="q = 0?"];
+d1 [shape=diamond, fixedsize=false, label="Марка допустима\nи штабель однороден?"];
+put [shape=box, label="свободно := h − |s|;\nположить := min(свободно, q)"];
+push [shape=box, label="push единиц на верх стека s;\nq −= положить; запись в размещение"];
+out [shape=parallelogram, label="Размещение, неразмещённый остаток q"];
+e [shape=box, style="rounded", width=1.6, label="Конец"];
+s -> in [];
+in -> i0 [];
+i0 -> l [];
+l -> d0 [xlabel="очередной"];
+d0 -> out [xlabel="да"];
+d0 -> d1 [xlabel="нет"];
+d1 -> l [xlabel="нет", constraint=false];
+d1 -> put [xlabel="да"];
+put -> push [];
+push -> l [constraint=false];
+l -> out [xlabel="все"];
+out -> e [];
+}

@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_ZHBI" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.0.0">
+  <bpmn:collaboration id="Collaboration_ZHBI">
+    <bpmn:participant id="P_customer" name="Заказчик (строительная организация)" />
+    <bpmn:participant id="P_plant" name="Завод ЖБИ: выполнение заказа на изготовление и поставку ЖБИ" processRef="Process_Order" />
+    <bpmn:messageFlow id="Msg_1" name="Заявка" sourceRef="P_customer" targetRef="Start" />
+    <bpmn:messageFlow id="Msg_2" name="Предложение срока" sourceRef="T_agree" targetRef="P_customer" />
+    <bpmn:messageFlow id="Msg_3" name="Продукция, документ о качестве, ТТН" sourceRef="T_ship" targetRef="P_customer" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Order" name="Выполнение заказа на изготовление и поставку ЖБИ" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="L1" name="Менеджер по продажам">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_reg</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_stock</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_agree</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L2" name="Диспетчер ПДО">
+        <bpmn:flowNodeRef>Link_in</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_m1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_plan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_forms</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_task</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L3" name="Технолог">
+        <bpmn:flowNodeRef>T_recipe</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L4" name="БСУ и арматурный цех">
+        <bpmn:flowNodeRef>G_par1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_mix</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_rebar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_par2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L5" name="Формовочный цех">
+        <bpmn:flowNodeRef>T_form</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_tvo</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L6" name="Лаборатория и ОТК">
+        <bpmn:flowNodeRef>T_test</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_str</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Timer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_accept</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_ok</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_defect</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Link_out</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_mark</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L7" name="Склад ГП и логистика">
+        <bpmn:flowNodeRef>T_store</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_reserve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_m2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_ship</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Заявка заказчика получена">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_Start" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="T_reg" name="Зарегистрировать заказ, проверить остатки">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_DO_order"><bpmn:targetRef>DO_order_ref</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_stock" name="Изделия есть на складе?">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T_recipe" name="Назначить рецептуру бетона и режим ТВО">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_DO_recipe"><bpmn:targetRef>DO_recipe_ref</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:intermediateCatchEvent id="Link_in" name="Перевыпуск">
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+      <bpmn:linkEventDefinition id="LED_Link_in" name="Перевыпуск" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="G_m1" name="">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T_plan" name="Составить график загрузки форм и камер ТВО">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_DO_plan"><bpmn:targetRef>DO_plan_ref</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_forms" name="Формы и камеры свободны к сроку?">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T_agree" name="Согласовать с заказчиком новый срок">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_task" name="Выдать сменно-суточное задание">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_DO_task"><bpmn:targetRef>DO_task_ref</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="G_par1" name="">
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+      <bpmn:outgoing>Flow_14</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:manualTask id="T_mix" name="Приготовить бетонную смесь по рецептуре">
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_15</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="T_rebar" name="Изготовить арматурные сетки и каркасы">
+      <bpmn:incoming>Flow_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_16</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:parallelGateway id="G_par2" name="">
+      <bpmn:incoming>Flow_15</bpmn:incoming>
+      <bpmn:incoming>Flow_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_17</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:manualTask id="T_form" name="Собрать форму, армировать, отформовать">
+      <bpmn:incoming>Flow_17</bpmn:incoming>
+      <bpmn:outgoing>Flow_18</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="T_tvo" name="Провести тепловлажностную обработку">
+      <bpmn:incoming>Flow_18</bpmn:incoming>
+      <bpmn:outgoing>Flow_19</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:userTask id="T_test" name="Испытать образцы, определить прочность">
+      <bpmn:incoming>Flow_19</bpmn:incoming>
+      <bpmn:incoming>Flow_22</bpmn:incoming>
+      <bpmn:outgoing>Flow_20</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_DO_protocol"><bpmn:targetRef>DO_protocol_ref</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_str" name="Распалубочная прочность достигнута?">
+      <bpmn:incoming>Flow_20</bpmn:incoming>
+      <bpmn:outgoing>Flow_21</bpmn:outgoing>
+      <bpmn:outgoing>Flow_23</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateCatchEvent id="Timer" name="Выдержка 2 ч">
+      <bpmn:incoming>Flow_21</bpmn:incoming>
+      <bpmn:outgoing>Flow_22</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TED_1"><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT2H</bpmn:timeDuration></bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="T_accept" name="Распалубить и принять партию (ОТК)">
+      <bpmn:incoming>Flow_23</bpmn:incoming>
+      <bpmn:outgoing>Flow_24</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_ok" name="Партия соответствует ГОСТ 13015?">
+      <bpmn:incoming>Flow_24</bpmn:incoming>
+      <bpmn:outgoing>Flow_25</bpmn:outgoing>
+      <bpmn:outgoing>Flow_26</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T_defect" name="Оформить акт о браке, изолировать изделия">
+      <bpmn:incoming>Flow_26</bpmn:incoming>
+      <bpmn:outgoing>Flow_27</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_DO_defect"><bpmn:targetRef>DO_defect_ref</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:intermediateThrowEvent id="Link_out" name="Перевыпуск">
+      <bpmn:incoming>Flow_27</bpmn:incoming>
+      <bpmn:linkEventDefinition id="LED_Link_out" name="Перевыпуск" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:userTask id="T_mark" name="Промаркировать, оформить документ о качестве">
+      <bpmn:incoming>Flow_25</bpmn:incoming>
+      <bpmn:outgoing>Flow_28</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_DO_quality"><bpmn:targetRef>DO_quality_ref</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_store" name="Разместить партию на складе ГП">
+      <bpmn:incoming>Flow_28</bpmn:incoming>
+      <bpmn:outgoing>Flow_29</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DSA_T_store"><bpmn:targetRef>DS_wh</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_reserve" name="Зарезервировать изделия под заказ">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_30</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G_m2" name="">
+      <bpmn:incoming>Flow_29</bpmn:incoming>
+      <bpmn:incoming>Flow_30</bpmn:incoming>
+      <bpmn:outgoing>Flow_31</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T_ship" name="Скомплектовать и отгрузить заказ">
+      <bpmn:incoming>Flow_31</bpmn:incoming>
+      <bpmn:outgoing>Flow_32</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DOA_DO_ttn"><bpmn:targetRef>DO_ttn_ref</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End" name="Заказ выполнен">
+      <bpmn:incoming>Flow_32</bpmn:incoming>
+      <bpmn:messageEventDefinition id="MED_End" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" name="" sourceRef="Start" targetRef="T_reg" />
+    <bpmn:sequenceFlow id="Flow_2" name="" sourceRef="T_reg" targetRef="G_stock" />
+    <bpmn:sequenceFlow id="Flow_3" name="Нет" sourceRef="G_stock" targetRef="T_recipe" />
+    <bpmn:sequenceFlow id="Flow_4" name="Да" sourceRef="G_stock" targetRef="T_reserve" />
+    <bpmn:sequenceFlow id="Flow_5" name="" sourceRef="T_recipe" targetRef="G_m1" />
+    <bpmn:sequenceFlow id="Flow_6" name="" sourceRef="Link_in" targetRef="G_m1" />
+    <bpmn:sequenceFlow id="Flow_7" name="" sourceRef="G_m1" targetRef="T_plan" />
+    <bpmn:sequenceFlow id="Flow_8" name="" sourceRef="T_plan" targetRef="G_forms" />
+    <bpmn:sequenceFlow id="Flow_9" name="Нет" sourceRef="G_forms" targetRef="T_agree" />
+    <bpmn:sequenceFlow id="Flow_10" name="" sourceRef="T_agree" targetRef="G_m1" />
+    <bpmn:sequenceFlow id="Flow_11" name="Да" sourceRef="G_forms" targetRef="T_task" />
+    <bpmn:sequenceFlow id="Flow_12" name="" sourceRef="T_task" targetRef="G_par1" />
+    <bpmn:sequenceFlow id="Flow_13" name="" sourceRef="G_par1" targetRef="T_mix" />
+    <bpmn:sequenceFlow id="Flow_14" name="" sourceRef="G_par1" targetRef="T_rebar" />
+    <bpmn:sequenceFlow id="Flow_15" name="" sourceRef="T_mix" targetRef="G_par2" />
+    <bpmn:sequenceFlow id="Flow_16" name="" sourceRef="T_rebar" targetRef="G_par2" />
+    <bpmn:sequenceFlow id="Flow_17" name="" sourceRef="G_par2" targetRef="T_form" />
+    <bpmn:sequenceFlow id="Flow_18" name="" sourceRef="T_form" targetRef="T_tvo" />
+    <bpmn:sequenceFlow id="Flow_19" name="" sourceRef="T_tvo" targetRef="T_test" />
+    <bpmn:sequenceFlow id="Flow_20" name="" sourceRef="T_test" targetRef="G_str" />
+    <bpmn:sequenceFlow id="Flow_21" name="Нет" sourceRef="G_str" targetRef="Timer" />
+    <bpmn:sequenceFlow id="Flow_22" name="" sourceRef="Timer" targetRef="T_test" />
+    <bpmn:sequenceFlow id="Flow_23" name="Да" sourceRef="G_str" targetRef="T_accept" />
+    <bpmn:sequenceFlow id="Flow_24" name="" sourceRef="T_accept" targetRef="G_ok" />
+    <bpmn:sequenceFlow id="Flow_25" name="Да" sourceRef="G_ok" targetRef="T_mark" />
+    <bpmn:sequenceFlow id="Flow_26" name="Нет" sourceRef="G_ok" targetRef="T_defect" />
+    <bpmn:sequenceFlow id="Flow_27" name="" sourceRef="T_defect" targetRef="Link_out" />
+    <bpmn:sequenceFlow id="Flow_28" name="" sourceRef="T_mark" targetRef="T_store" />
+    <bpmn:sequenceFlow id="Flow_29" name="" sourceRef="T_store" targetRef="G_m2" />
+    <bpmn:sequenceFlow id="Flow_30" name="" sourceRef="T_reserve" targetRef="G_m2" />
+    <bpmn:sequenceFlow id="Flow_31" name="" sourceRef="G_m2" targetRef="T_ship" />
+    <bpmn:sequenceFlow id="Flow_32" name="" sourceRef="T_ship" targetRef="End" />
+    <bpmn:dataObjectReference id="DO_order_ref" name="Заявка, спецификация" dataObjectRef="DO_order" />
+    <bpmn:dataObject id="DO_order" />
+    <bpmn:dataObjectReference id="DO_recipe_ref" name="Рецептура, режим ТВО" dataObjectRef="DO_recipe" />
+    <bpmn:dataObject id="DO_recipe" />
+    <bpmn:dataObjectReference id="DO_plan_ref" name="График загрузки" dataObjectRef="DO_plan" />
+    <bpmn:dataObject id="DO_plan" />
+    <bpmn:dataObjectReference id="DO_task_ref" name="Сменно-суточное задание" dataObjectRef="DO_task" />
+    <bpmn:dataObject id="DO_task" />
+    <bpmn:dataObjectReference id="DO_protocol_ref" name="Протокол испытаний" dataObjectRef="DO_protocol" />
+    <bpmn:dataObject id="DO_protocol" />
+    <bpmn:dataObjectReference id="DO_defect_ref" name="Акт о браке" dataObjectRef="DO_defect" />
+    <bpmn:dataObject id="DO_defect" />
+    <bpmn:dataObjectReference id="DO_quality_ref" name="Документ о качестве" dataObjectRef="DO_quality" />
+    <bpmn:dataObject id="DO_quality" />
+    <bpmn:dataObjectReference id="DO_ttn_ref" name="Товарно-транспортная накладная" dataObjectRef="DO_ttn" />
+    <bpmn:dataObject id="DO_ttn" />
+    <bpmn:dataStoreReference id="DS_wh" name="Учёт склада ГП" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_ZHBI">
+      <bpmndi:BPMNShape id="P_customer_di" bpmnElement="P_customer" isHorizontal="true"><dc:Bounds x="160" y="40" width="3440" height="70" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_plant_di" bpmnElement="P_plant" isHorizontal="true"><dc:Bounds x="160" y="150" width="3440" height="1525" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L1_di" bpmnElement="L1" isHorizontal="true"><dc:Bounds x="190" y="150" width="3410" height="180" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L2_di" bpmnElement="L2" isHorizontal="true"><dc:Bounds x="190" y="330" width="3410" height="215" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L3_di" bpmnElement="L3" isHorizontal="true"><dc:Bounds x="190" y="545" width="3410" height="160" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L4_di" bpmnElement="L4" isHorizontal="true"><dc:Bounds x="190" y="705" width="3410" height="240" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L5_di" bpmnElement="L5" isHorizontal="true"><dc:Bounds x="190" y="945" width="3410" height="180" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L6_di" bpmnElement="L6" isHorizontal="true"><dc:Bounds x="190" y="1125" width="3410" height="330" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L7_di" bpmnElement="L7" isHorizontal="true"><dc:Bounds x="190" y="1455" width="3410" height="220" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start"><dc:Bounds x="233.0" y="242.0" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="176.0" y="283.0" width="150" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_reg_di" bpmnElement="T_reg"><dc:Bounds x="324.0" y="220.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_stock_di" bpmnElement="G_stock" isMarkerVisible="true"><dc:Bounds x="525.0" y="235.0" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="485.0" y="191.0" width="130" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_recipe_di" bpmnElement="T_recipe"><dc:Bounds x="636.0" y="615.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Link_in_di" bpmnElement="Link_in"><dc:Bounds x="805.0" y="422.0" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="748.0" y="463.0" width="150" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_m1_di" bpmnElement="G_m1" isMarkerVisible="true"><dc:Bounds x="889.0" y="415.0" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_plan_di" bpmnElement="T_plan"><dc:Bounds x="987.0" y="400.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_forms_di" bpmnElement="G_forms" isMarkerVisible="true"><dc:Bounds x="1188.0" y="415.0" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1133.0" y="469.0" width="160" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_agree_di" bpmnElement="T_agree"><dc:Bounds x="1143.0" y="220.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_task_di" bpmnElement="T_task"><dc:Bounds x="1299.0" y="400.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_par1_di" bpmnElement="G_par1"><dc:Bounds x="1487.0" y="820.0" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_mix_di" bpmnElement="T_mix"><dc:Bounds x="1585.0" y="740.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_rebar_di" bpmnElement="T_rebar"><dc:Bounds x="1585.0" y="855.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_par2_di" bpmnElement="G_par2"><dc:Bounds x="1773.0" y="820.0" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_form_di" bpmnElement="T_form"><dc:Bounds x="1871.0" y="1015.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_tvo_di" bpmnElement="T_tvo"><dc:Bounds x="2027.0" y="1015.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_test_di" bpmnElement="T_test"><dc:Bounds x="2183.0" y="1195.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_str_di" bpmnElement="G_str" isMarkerVisible="true"><dc:Bounds x="2384.0" y="1210.0" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2344.0" y="1166.0" width="130" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Timer_di" bpmnElement="Timer"><dc:Bounds x="2391.0" y="1322.0" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2334.0" y="1363.0" width="150" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_accept_di" bpmnElement="T_accept"><dc:Bounds x="2482.0" y="1195.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_ok_di" bpmnElement="G_ok" isMarkerVisible="true"><dc:Bounds x="2683.0" y="1210.0" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2643.0" y="1166.0" width="130" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_defect_di" bpmnElement="T_defect"><dc:Bounds x="2781.0" y="1300.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Link_out_di" bpmnElement="Link_out"><dc:Bounds x="2982.5" y="1322.0" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2925.5" y="1363.0" width="150" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_mark_di" bpmnElement="T_mark"><dc:Bounds x="2781.0" y="1195.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_store_di" bpmnElement="T_store"><dc:Bounds x="3002.0" y="1525.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_reserve_di" bpmnElement="T_reserve"><dc:Bounds x="636.0" y="1525.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_m2_di" bpmnElement="G_m2" isMarkerVisible="true"><dc:Bounds x="3190.0" y="1540.0" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_ship_di" bpmnElement="T_ship"><dc:Bounds x="3288.0" y="1525.0" width="140" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End"><dc:Bounds x="3483.0" y="1547.0" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="3426.0" y="1588.0" width="150" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DO_order_di" bpmnElement="DO_order_ref"><dc:Bounds x="376.0" y="158" width="36" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="416.0" y="163" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DOA_DO_order_di" bpmnElement="DOA_DO_order"><di:waypoint x="394.0" y="220" /><di:waypoint x="394.0" y="208" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DO_recipe_di" bpmnElement="DO_recipe_ref"><dc:Bounds x="728.0" y="553" width="36" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="768.0" y="558" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DOA_DO_recipe_di" bpmnElement="DOA_DO_recipe"><di:waypoint x="746.0" y="615" /><di:waypoint x="746.0" y="603" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DO_plan_di" bpmnElement="DO_plan_ref"><dc:Bounds x="1039.0" y="338" width="36" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1079.0" y="343" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DOA_DO_plan_di" bpmnElement="DOA_DO_plan"><di:waypoint x="1057.0" y="400" /><di:waypoint x="1057.0" y="388" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DO_task_di" bpmnElement="DO_task_ref"><dc:Bounds x="1351.0" y="338" width="36" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1391.0" y="343" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DOA_DO_task_di" bpmnElement="DOA_DO_task"><di:waypoint x="1369.0" y="400" /><di:waypoint x="1369.0" y="388" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DO_protocol_di" bpmnElement="DO_protocol_ref"><dc:Bounds x="2195.0" y="1133" width="36" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2083.0" y="1138" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DOA_DO_protocol_di" bpmnElement="DOA_DO_protocol"><di:waypoint x="2213.0" y="1195" /><di:waypoint x="2213.0" y="1183" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DO_defect_di" bpmnElement="DO_defect_ref"><dc:Bounds x="2903.0" y="1388" width="36" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2943.0" y="1393" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DOA_DO_defect_di" bpmnElement="DOA_DO_defect"><di:waypoint x="2891.0" y="1380" /><di:waypoint x="2913.0" y="1388" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DO_quality_di" bpmnElement="DO_quality_ref"><dc:Bounds x="2833.0" y="1133" width="36" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2873.0" y="1138" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DOA_DO_quality_di" bpmnElement="DOA_DO_quality"><di:waypoint x="2851.0" y="1195" /><di:waypoint x="2851.0" y="1183" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DO_ttn_di" bpmnElement="DO_ttn_ref"><dc:Bounds x="3370.0" y="1463" width="36" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="3410.0" y="1468" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DOA_DO_ttn_di" bpmnElement="DOA_DO_ttn"><di:waypoint x="3388.0" y="1525" /><di:waypoint x="3388.0" y="1513" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DS_wh_di" bpmnElement="DS_wh"><dc:Bounds x="2922.0" y="1540" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2842.0" y="1555" width="78" height="30" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DSA_T_store_di" bpmnElement="DSA_T_store"><di:waypoint x="3002.0" y="1565" /><di:waypoint x="2972.0" y="1565" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="269.0" y="260" /><di:waypoint x="324.0" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="464.0" y="260" /><di:waypoint x="525.0" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="575.0" y="260" /><di:waypoint x="706.0" y="260" /><di:waypoint x="706.0" y="615.0" /><bpmndi:BPMNLabel><dc:Bounds x="581.0" y="238" width="60" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="550.0" y="285.0" /><di:waypoint x="550.0" y="1565" /><di:waypoint x="636.0" y="1565" /><bpmndi:BPMNLabel><dc:Bounds x="558.0" y="307.0" width="60" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="776.0" y="655" /><di:waypoint x="914.0" y="655" /><di:waypoint x="914.0" y="465.0" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"><di:waypoint x="841.0" y="440" /><di:waypoint x="889.0" y="440" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7"><di:waypoint x="939.0" y="440" /><di:waypoint x="987.0" y="440" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8"><di:waypoint x="1127.0" y="440" /><di:waypoint x="1188.0" y="440" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9"><di:waypoint x="1213.0" y="415.0" /><di:waypoint x="1213.0" y="300.0" /><bpmndi:BPMNLabel><dc:Bounds x="1221.0" y="375.0" width="60" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10"><di:waypoint x="1143.0" y="260" /><di:waypoint x="914.0" y="260" /><di:waypoint x="914.0" y="415.0" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11"><di:waypoint x="1238.0" y="440" /><di:waypoint x="1299.0" y="440" /><bpmndi:BPMNLabel><dc:Bounds x="1244.0" y="418" width="60" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12"><di:waypoint x="1439.0" y="440" /><di:waypoint x="1512.0" y="440" /><di:waypoint x="1512.0" y="820.0" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13"><di:waypoint x="1537.0" y="845" /><di:waypoint x="1552.0" y="845" /><di:waypoint x="1552.0" y="780" /><di:waypoint x="1585.0" y="780" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14"><di:waypoint x="1512.0" y="870.0" /><di:waypoint x="1512.0" y="895" /><di:waypoint x="1585.0" y="895" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15"><di:waypoint x="1725.0" y="780" /><di:waypoint x="1798.0" y="780" /><di:waypoint x="1798.0" y="820.0" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_16_di" bpmnElement="Flow_16"><di:waypoint x="1725.0" y="895" /><di:waypoint x="1798.0" y="895" /><di:waypoint x="1798.0" y="870.0" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17_di" bpmnElement="Flow_17"><di:waypoint x="1823.0" y="845" /><di:waypoint x="1941.0" y="845" /><di:waypoint x="1941.0" y="1015.0" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18_di" bpmnElement="Flow_18"><di:waypoint x="2011.0" y="1055" /><di:waypoint x="2027.0" y="1055" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_19_di" bpmnElement="Flow_19"><di:waypoint x="2167.0" y="1055" /><di:waypoint x="2253.0" y="1055" /><di:waypoint x="2253.0" y="1195.0" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_20_di" bpmnElement="Flow_20"><di:waypoint x="2323.0" y="1235" /><di:waypoint x="2384.0" y="1235" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_21_di" bpmnElement="Flow_21"><di:waypoint x="2409.0" y="1260.0" /><di:waypoint x="2409.0" y="1322.0" /><bpmndi:BPMNLabel><dc:Bounds x="2417.0" y="1282.0" width="60" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_22_di" bpmnElement="Flow_22"><di:waypoint x="2391.0" y="1340" /><di:waypoint x="2253.0" y="1340" /><di:waypoint x="2253.0" y="1275.0" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_23_di" bpmnElement="Flow_23"><di:waypoint x="2434.0" y="1235" /><di:waypoint x="2482.0" y="1235" /><bpmndi:BPMNLabel><dc:Bounds x="2440.0" y="1213" width="60" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_24_di" bpmnElement="Flow_24"><di:waypoint x="2622.0" y="1235" /><di:waypoint x="2683.0" y="1235" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_25_di" bpmnElement="Flow_25"><di:waypoint x="2733.0" y="1235" /><di:waypoint x="2781.0" y="1235" /><bpmndi:BPMNLabel><dc:Bounds x="2739.0" y="1213" width="60" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_26_di" bpmnElement="Flow_26"><di:waypoint x="2708.0" y="1260.0" /><di:waypoint x="2708.0" y="1340" /><di:waypoint x="2781.0" y="1340" /><bpmndi:BPMNLabel><dc:Bounds x="2716.0" y="1282.0" width="60" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_27_di" bpmnElement="Flow_27"><di:waypoint x="2921.0" y="1340" /><di:waypoint x="2982.5" y="1340" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_28_di" bpmnElement="Flow_28"><di:waypoint x="2921.0" y="1235" /><di:waypoint x="3072.0" y="1235" /><di:waypoint x="3072.0" y="1525.0" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_29_di" bpmnElement="Flow_29"><di:waypoint x="3142.0" y="1565" /><di:waypoint x="3190.0" y="1565" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_30_di" bpmnElement="Flow_30"><di:waypoint x="706.0" y="1605.0" /><di:waypoint x="706.0" y="1655" /><di:waypoint x="3215.0" y="1655" /><di:waypoint x="3215.0" y="1590.0" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_31_di" bpmnElement="Flow_31"><di:waypoint x="3240.0" y="1565" /><di:waypoint x="3288.0" y="1565" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_32_di" bpmnElement="Flow_32"><di:waypoint x="3428.0" y="1565" /><di:waypoint x="3483.0" y="1565" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_1_di" bpmnElement="Msg_1"><di:waypoint x="251.0" y="110" /><di:waypoint x="251.0" y="242" /><bpmndi:BPMNLabel><dc:Bounds x="257.0" y="118" width="110" height="30" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_2_di" bpmnElement="Msg_2"><di:waypoint x="1213.0" y="220" /><di:waypoint x="1213.0" y="110" /><bpmndi:BPMNLabel><dc:Bounds x="1219.0" y="118" width="110" height="30" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_3_di" bpmnElement="Msg_3"><di:waypoint x="3303.0" y="1525" /><di:waypoint x="3303.0" y="110" /><bpmndi:BPMNLabel><dc:Bounds x="3309.0" y="118" width="110" height="30" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

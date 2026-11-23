@@ -1,0 +1,36 @@
+digraph G {
+graph [fontname="DejaVu Sans", labelloc=t, fontsize=14, label="Схема алгоритма А2. Расчёт потребности в материалах и проверка остатков", nodesep=0.5, ranksep=0.35, splines=ortho, pad=0.3];
+node [fontname="DejaVu Sans", fontsize=10, margin="0.15,0.06"];
+edge [fontname="DejaVu Sans", fontsize=9, arrowsize=0.7];
+s [shape=box, style="rounded", width=1.6, label="Начало"];
+in [shape=parallelogram, label="Позиции (марка, q), изделия,\nрецептуры, остатки, потери"];
+i0 [shape=box, label="need := пустой словарь"];
+l1 [shape=hexagon, label="Для каждой позиции (марка, q)"];
+v [shape=box, label="V := q · объём · (1 + потери)"];
+l2 [shape=hexagon, label="Для каждого материала m\nрецептуры класса бетона"];
+add [shape=box, label="need[m] += V · расход[m]"];
+reb [shape=box, label="need[арматура] += q · расход_арматуры"];
+l3 [shape=hexagon, label="Для каждого m из need"];
+d [shape=diamond, fixedsize=false, label="need[m] > остаток[m]?"];
+def [shape=box, label="Добавить (m, need, остаток,\nнехватка) в дефициты"];
+srt [shape=box, label="Сортировать дефициты\nпо убыванию нехватки"];
+out [shape=parallelogram, label="need, список дефицитов"];
+e [shape=box, style="rounded", width=1.6, label="Конец"];
+s -> in [];
+in -> i0 [];
+i0 -> l1 [];
+l1 -> v [xlabel="очередная"];
+v -> l2 [];
+l2 -> add [xlabel="очередной"];
+add -> l2 [constraint=false];
+l2 -> reb [xlabel="все"];
+reb -> l1 [constraint=false];
+l1 -> l3 [xlabel="все"];
+l3 -> d [xlabel="очередной"];
+d -> def [xlabel="да"];
+d -> l3 [xlabel="нет", constraint=false];
+def -> l3 [constraint=false];
+l3 -> srt [xlabel="все"];
+srt -> out [];
+out -> e [];
+}

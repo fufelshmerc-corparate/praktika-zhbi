@@ -1,0 +1,28 @@
+digraph G {
+graph [fontname="DejaVu Sans", labelloc=t, fontsize=14, label="Схема алгоритма А4 (б). Отбор изделий со склада (куча по дате верхней единицы)", nodesep=0.5, ranksep=0.35, splines=ortho, pad=0.3];
+node [fontname="DejaVu Sans", fontsize=10, margin="0.15,0.06"];
+edge [fontname="DejaVu Sans", fontsize=9, arrowsize=0.7];
+s [shape=box, style="rounded", width=1.6, label="Начало"];
+in [shape=parallelogram, label="Штабели-стеки, марка, q"];
+h [shape=box, label="H := куча (дата верхней единицы, s)\nпо штабелям с маркой наверху"];
+i0 [shape=box, label="отбор := ∅"];
+d1 [shape=diamond, fixedsize=false, label="H ≠ ∅ и\n|отбор| < q?"];
+pop [shape=box, label="Извлечь из H штабель s\nс самой ранней датой"];
+take [shape=box, label="Снять верхнюю единицу s (pop),\nдобавить в отбор"];
+d2 [shape=diamond, fixedsize=false, label="Верх s —\nта же марка?"];
+push [shape=box, label="Поместить (дата верха s, s) в H"];
+out [shape=parallelogram, label="Отобранные единицы (штабель, партия, дата)"];
+e [shape=box, style="rounded", width=1.6, label="Конец"];
+s -> in [];
+in -> h [];
+h -> i0 [];
+i0 -> d1 [];
+d1 -> pop [xlabel="да"];
+d1 -> out [xlabel="нет"];
+pop -> take [];
+take -> d2 [];
+d2 -> push [xlabel="да"];
+d2 -> d1 [xlabel="нет", constraint=false];
+push -> d1 [constraint=false];
+out -> e [];
+}
