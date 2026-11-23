@@ -1,0 +1,137 @@
+batch	1	batch_id	integer	t	p
+batch	2	batch_no	character varying(20)	t	u
+batch	3	product_id	integer	t	f
+batch	4	qc_employee_id	integer	f	f
+batch	5	made_on	date	t	
+batch	6	quantity	zhbi.pos_qty	t	
+batch	7	status	zhbi.batch_status	t	
+batch	8	quality_doc_no	character varying(30)	f	
+concrete_class	1	class_code	character varying(5)	t	p
+concrete_class	2	norm_strength	numeric(5,1)	t	
+curing_chamber	1	chamber_id	smallint	t	p
+curing_chamber	2	line_id	smallint	t	f
+curing_chamber	3	name	character varying(30)	t	u
+curing_chamber	4	capacity	zhbi.pos_qty	t	
+customer	1	customer_id	integer	t	p
+customer	2	inn	zhbi.inn_code	t	u
+customer	3	name	character varying(200)	t	
+customer	4	address	character varying(300)	f	
+customer	5	phone	character varying(20)	f	
+customer	6	email	zhbi.email_addr	f	
+customer_order	1	order_id	integer	t	p
+customer_order	2	order_no	character varying(20)	t	u
+customer_order	3	customer_id	integer	t	f
+customer_order	4	order_date	date	t	
+customer_order	5	due_date	date	t	
+customer_order	6	delivery_address	character varying(300)	f	
+customer_order	7	status	zhbi.order_status	t	
+employee	1	employee_id	integer	t	p
+employee	2	full_name	character varying(120)	t	
+employee	3	position	character varying(80)	t	
+form	1	form_id	integer	t	p
+form	2	inventory_no	character varying(20)	t	u
+form	3	form_type_id	smallint	t	f
+form	4	line_id	smallint	t	f
+form	5	state	zhbi.form_state	t	
+form_type	1	form_type_id	smallint	t	p
+form_type	2	code	character varying(20)	t	u
+form_type	3	places	zhbi.pos_qty	t	
+material	1	material_id	integer	t	p
+material	2	name	character varying(100)	t	u
+material	3	kind	zhbi.material_kind	t	
+material	4	unit	character varying(10)	t	
+material	5	stock	zhbi.nonneg_num	t	
+material_movement	1	movement_id	bigint	t	p
+material_movement	2	material_id	integer	t	f
+material_movement	3	task_id	integer	f	f
+material_movement	4	delta	numeric(14,3)	t	
+material_movement	5	reason	character varying(60)	t	
+material_movement	6	moved_at	timestamp with time zone	t	
+order_item	1	order_id	integer	t	pf
+order_item	2	line_no	smallint	t	p
+order_item	3	product_id	integer	t	f
+order_item	4	quantity	zhbi.pos_qty	t	
+order_item	5	status	zhbi.item_status	t	
+order_item	6	due_date	date	f	
+order_status_log	1	log_id	bigint	t	p
+order_status_log	2	order_id	integer	t	f
+order_status_log	3	old_status	zhbi.order_status	f	
+order_status_log	4	new_status	zhbi.order_status	t	
+order_status_log	5	changed_by	name	t	
+order_status_log	6	changed_at	timestamp with time zone	t	
+placement	1	batch_id	integer	t	pf
+placement	2	place_id	integer	t	pf
+placement	3	quantity	zhbi.pos_qty	t	
+product	1	product_id	integer	t	p
+product	2	mark	character varying(30)	t	u
+product	3	name	character varying(150)	t	
+product	4	kind_id	smallint	t	f
+product	5	class_code	character varying(5)	t	f
+product	6	form_type_id	smallint	t	f
+product	7	length_mm	zhbi.pos_qty	f	
+product	8	width_mm	zhbi.pos_qty	f	
+product	9	height_mm	zhbi.pos_qty	f	
+product	10	volume_m3	numeric(7,3)	t	
+product	11	mass_t	numeric(7,3)	t	
+product	12	stripping_pct	zhbi.percent_val	f	
+product	13	release_pct	zhbi.percent_val	t	
+product	14	release_days	smallint	t	
+product	15	max_stack	zhbi.pos_qty	t	
+product	16	price_rub	numeric(12,2)	f	
+product_kind	1	kind_id	smallint	t	p
+product_kind	2	name	character varying(100)	t	u
+product_kind	3	standard	character varying(60)	t	
+product_spec	1	product_id	integer	t	pf
+product_spec	2	material_id	integer	t	pf
+product_spec	3	per_unit	zhbi.pos_num	t	
+production_line	1	line_id	smallint	t	p
+production_line	2	name	character varying(60)	t	u
+production_line	3	technology	zhbi.line_technology	t	
+production_task	1	task_id	integer	t	p
+production_task	2	order_id	integer	t	f
+production_task	3	line_no	smallint	t	f
+production_task	4	form_id	integer	t	uf
+production_task	5	chamber_id	smallint	t	f
+production_task	6	recipe_id	integer	t	f
+production_task	7	batch_id	integer	f	f
+production_task	8	shift_date	date	t	u
+production_task	9	quantity	zhbi.pos_qty	t	
+production_task	10	formed_at	timestamp with time zone	f	
+production_task	11	status	zhbi.task_status	t	
+recipe	1	recipe_id	integer	t	p
+recipe	2	class_code	character varying(5)	t	f
+recipe	3	workability	character varying(5)	t	
+recipe	4	approved_on	date	f	
+recipe	5	status	zhbi.recipe_status	t	
+recipe_component	1	recipe_id	integer	t	pf
+recipe_component	2	material_id	integer	t	pf
+recipe_component	3	per_m3	zhbi.pos_num	t	
+schema_migration	1	version	character varying(10)	t	p
+schema_migration	2	description	text	t	
+schema_migration	3	applied_at	timestamp with time zone	t	
+shipment	1	shipment_id	integer	t	p
+shipment	2	waybill_no	character varying(20)	t	u
+shipment	3	order_id	integer	t	f
+shipment	4	vehicle_id	integer	t	f
+shipment	5	shipped_on	date	t	
+shipment_item	1	shipment_id	integer	t	pf
+shipment_item	2	batch_id	integer	t	pf
+shipment_item	3	quantity	zhbi.pos_qty	t	
+storage_place	1	place_id	integer	t	p
+storage_place	2	zone	character(1)	t	
+storage_place	3	stack_no	character varying(10)	t	u
+storage_place	4	max_qty	zhbi.pos_qty	t	
+storage_place	5	product_id	integer	f	f
+strength_test	1	test_id	integer	t	p
+strength_test	2	batch_id	integer	t	f
+strength_test	3	lab_employee_id	integer	t	f
+strength_test	4	kind	zhbi.strength_kind	t	
+strength_test	5	method	zhbi.test_method	t	
+strength_test	6	tested_on	date	t	
+strength_test	7	age_hours	smallint	t	
+test_result	1	test_id	integer	t	pf
+test_result	2	sample_no	smallint	t	p
+test_result	3	strength_mpa	numeric(5,2)	t	
+vehicle	1	vehicle_id	integer	t	p
+vehicle	2	plate	zhbi.plate_no	t	u
+vehicle	3	capacity_t	numeric(5,2)	t	
