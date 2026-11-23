@@ -31,24 +31,29 @@ public class StorageStack {
   }
 
   /**
-   * Можно ли класть в штабель изделия этой марки: марка разрешена и в штабеле
-   * лежат только изделия этой марки.
+   * Можно ли класть в штабель изделия этой марки: марка разрешена и штабель
+   * пуст или сверху та же марка. Штабель всегда однороден (это гарантирует
+   * {@link #push}), поэтому достаточно проверить верх — O(1).
    *
    * @param mark марка
    * @return {@code true}, если можно
    */
   public boolean accepts(String mark) {
     boolean allowed = allowedMark == null || allowedMark.equals(mark);
-    boolean uniform = units.stream().allMatch(u -> u.mark().equals(mark));
-    return allowed && uniform;
+    StoredUnit top = units.peek();
+    return allowed && (top == null || top.mark().equals(mark));
   }
 
   /**
    * Кладёт единицу на верх штабеля.
    *
    * @param unit единица продукции
+   * @throws IllegalStateException если марка не подходит штабелю
    */
   public void push(StoredUnit unit) {
+    if (!accepts(unit.mark())) {
+      throw new IllegalStateException("Штабель " + id + " не принимает " + unit.mark());
+    }
     units.push(unit);
   }
 
