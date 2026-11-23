@@ -32,7 +32,7 @@ import ru.mirea.zhbi.repository.Repository;
  */
 public class JdbcDataProvider implements DataProvider {
   private static final String ITEMS = "SELECT o.order_no, i.line_no, p.mark, i.quantity, "
-      + "o.due_date FROM order_item i JOIN customer_order o USING (order_id) "
+      + "coalesce(i.due_date, o.due_date) FROM order_item i JOIN customer_order o USING (order_id) "
       + "JOIN product p USING (product_id) "
       + "WHERE o.status IN ('принят', 'в производстве') ORDER BY o.order_id, i.line_no";
   private final Connection connection;
